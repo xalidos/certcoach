@@ -1,0 +1,428 @@
+{
+  "lessons": [
+    {
+      "id": "lesson-001",
+      "certificationId": "az-900",
+      "sectionId": "cloud-concepts",
+      "title": "Cloud Computing nədir?",
+      "estimatedMinutes": 12,
+      "contentBlocks": [
+        {"type": "text", "text": "Cloud computing — compute (emal gücü), storage (yaddaş) və networking (şəbəkə) kimi IT resurslarını internet üzərindən, tələb əsasında kirayələmək deməkdir. Öz serverini alıb saxlamaq əvəzinə, bu resursları Microsoft kimi bir cloud provayderindən götürürsən."},
+        {"type": "text", "text": "Əsas fərq ödəniş modelindədir. Ənənəvi modeldə əvvəlcədən bahalı avadanlıq alırsan və ondan istifadə etsən də, etməsən də pulunu vermisən. Cloud-da isə yalnız istifadə etdiyin qədər ödəyirsən — buna consumption-based (istehlaka əsaslanan) model deyilir."},
+        {"type": "term", "term": "CapEx", "definition": "Capital Expenditure — avadanlığa əvvəlcədən edilən böyük, birdəfəlik investisiya (öz datacenter-ini qurmaq)."},
+        {"type": "term", "term": "OpEx", "definition": "Operational Expenditure — xidmətə istifadə müddətində ödənilən davamlı xərc. Cloud OpEx modelidir."},
+        {"type": "text", "text": "Cloud həm də sürət verir: yeni server qurmaq həftələr əvəzinə dəqiqələr çəkir. Bu çevikliyə agility deyilir və biznesin tez hərəkət etməsinə imkan verir."},
+        {"type": "example", "text": "Nümunə: Onlayn mağazan 'Black Friday'-də 10 qat çox trafik gözləyir. Cloud-da bir neçə kliklə əlavə server qoşursan, kampaniya bitəndə geri qaytarırsan — yalnız istifadə etdiyin saatlara görə ödəyirsən."},
+        {"type": "diagram", "diagramId": "cloud-basic-001"},
+        {"type": "note", "text": "İmtahanda CapEx = öncədən alış (öz serverin), OpEx = istifadəyə görə ödəniş (cloud). Bu fərq tez-tez soruşulur."}
+      ],
+      "quizIds": ["q-001", "q-002", "q-057", "q-058", "q-059"],
+      "flashcardIds": ["fc-001", "fc-002"]
+    },
+    {
+      "id": "lesson-002",
+      "certificationId": "az-900",
+      "sectionId": "cloud-concepts",
+      "title": "Cloud-un üstünlükləri",
+      "estimatedMinutes": 14,
+      "contentBlocks": [
+        {"type": "text", "text": "Cloud-un dəyəri təkcə ucuzluq deyil — əsas üstünlük çeviklik və etibarlılıqdır. AZ-900 imtahanında bu terminlərin dəqiq fərqini bilmək vacibdir, çünki sual çox vaxt 'hansı termin bu vəziyyəti təsvir edir?' formasında gəlir."},
+        {"type": "heading", "text": "Miqyaslanma (Scaling)"},
+        {"type": "term", "term": "Scalability", "definition": "Resursları artırmaq imkanı. İki növü var: vertical (scale up — bir maşını gücləndirmək) və horizontal (scale out — daha çox maşın əlavə etmək)."},
+        {"type": "term", "term": "Elasticity", "definition": "Yükə görə resursların AVTOMATİK artıb-azalması. Scalability imkandır, elasticity isə bu imkanın avtomatik işləməsidir."},
+        {"type": "example", "text": "Scale up = avtomobilin mühərrikini güclü ilə əvəz etmək. Scale out = yola daha çox avtomobil çıxarmaq. Elasticity = tıxac olanda avtomatik avtomobil əlavə olunması."},
+        {"type": "heading", "text": "Etibarlılıq (Reliability)"},
+        {"type": "term", "term": "High Availability", "definition": "Sistemin maksimum işlək (uptime) qalması — adətən faizlə ifadə olunur (99.9%)."},
+        {"type": "term", "term": "Fault Tolerance", "definition": "Bir komponent sırıdan çıxsa belə sistemin işləməyə davam etməsi (artıqlıq/redundancy ilə)."},
+        {"type": "term", "term": "Disaster Recovery", "definition": "Region səviyyəli böyük fəlakətdən sonra sistemi bərpa etmək planı və bacarığı."},
+        {"type": "note", "text": "High availability = gündəlik kiçik nasazlıqlara qarşı. Disaster recovery = böyük fəlakətə (bütün region) qarşı. Qarışdırma!"}
+      ],
+      "quizIds": ["q-003", "q-004", "q-005", "q-060", "q-061"],
+      "flashcardIds": ["fc-003", "fc-004"]
+    },
+    {
+      "id": "lesson-003",
+      "certificationId": "az-900",
+      "sectionId": "cloud-concepts",
+      "title": "IaaS, PaaS, SaaS və Shared Responsibility",
+      "estimatedMinutes": 15,
+      "contentBlocks": [
+        {"type": "text", "text": "Cloud xidmətləri 3 əsas modelə bölünür. Fərqi başa düşməyin açarı budur: nəyi sən idarə edirsən, nəyi provayder? IaaS-dan SaaS-a doğru getdikcə daha çox məsuliyyət provaydere keçir, sənin işin azalır, amma nəzarətin də azalır."},
+        {"type": "term", "term": "IaaS", "definition": "Infrastructure as a Service — provayder fiziki avadanlığı, sən isə OS-i, tətbiqi və datanı idarə edirsən. Ən çox nəzarət və ən çox məsuliyyət. Nümunə: Azure VM."},
+        {"type": "term", "term": "PaaS", "definition": "Platform as a Service — provayder OS və runtime-ı idarə edir, sən yalnız kodu və datanı qoyursan. Nümunə: Azure App Service."},
+        {"type": "term", "term": "SaaS", "definition": "Software as a Service — hər şey hazırdır, sən sadəcə proqramı istifadə edirsən. Nümunə: Microsoft 365, Outlook."},
+        {"type": "example", "text": "Analogiya: IaaS = öz evini boş torpaqda tikmək. PaaS = mebelli kirayə ofis (binaya baxmırsan, işinə baxırsan). SaaS = hotel otağı (heç nəyə baxmırsan, sadəcə qalırsan)."},
+        {"type": "heading", "text": "Shared Responsibility Model"},
+        {"type": "text", "text": "Cloud-da təhlükəsizlik məsuliyyəti müştəri ilə Microsoft arasında bölünür. Hansı modeldə olursan ol, bəzi şeylər HƏMİŞƏ sənin məsuliyyətindədir."},
+        {"type": "term", "term": "Shared Responsibility", "definition": "Məsuliyyətin bölünməsi. Data, identity (hesablar) və giriş icazələri bütün modellərdə həmişə müştərinindir. Fiziki təhlükəsizlik həmişə Microsoft-undur."},
+        {"type": "note", "text": "İmtahan tələsi: 'Hansı həmişə müştərinin məsuliyyətidir?' → cavab data və identity. Fiziki datacenter heç vaxt müştərinin deyil."}
+      ],
+      "quizIds": ["q-006", "q-007", "q-008", "q-062", "q-063"],
+      "flashcardIds": ["fc-005", "fc-006"]
+    },
+    {
+      "id": "lesson-004",
+      "certificationId": "az-900",
+      "sectionId": "cloud-concepts",
+      "title": "Public, Private və Hybrid Cloud",
+      "estimatedMinutes": 11,
+      "contentBlocks": [
+        {"type": "text", "text": "Cloud yerləşdirmə (deployment) modelləri infrastrukturun harada olduğunu və kimin istifadə etdiyini təyin edir. Üç əsas model var və hər birinin öz balansı var: xərc, nəzarət və təhlükəsizlik arasında."},
+        {"type": "term", "term": "Public Cloud", "definition": "Provaydere (Azure) məxsus, çoxlu müştəri arasında paylaşılan infrastruktur. Ən aşağı xərc, ən sürətli başlanğıc, amma ən az fiziki nəzarət."},
+        {"type": "term", "term": "Private Cloud", "definition": "Yalnız bir təşkilat üçün ayrılmış infrastruktur (öz datacenter-in və ya ayrılmış host). Daha çox nəzarət və compliance, amma daha bahalı və idarəsi çətin."},
+        {"type": "term", "term": "Hybrid Cloud", "definition": "Public və private-ın birləşməsi. İkisinin üstünlüklərini birləşdirir — ən çox çeviklik."},
+        {"type": "example", "text": "Bank nümunəsi: müştəri maliyyə datasını private cloud-da (qanun tələbi), ümumi marketinq saytını isə public cloud-da saxlayır. Bu — hybrid model."},
+        {"type": "note", "text": "Açar sözlər: 'həm öz datacenter, həm Azure' və ya 'mövcud on-premises sistemi cloud ilə birləşdir' → hybrid."}
+      ],
+      "quizIds": ["q-009", "q-010", "q-064", "q-065", "q-066"],
+      "flashcardIds": ["fc-007"]
+    },
+    {
+      "id": "lesson-005",
+      "certificationId": "az-900",
+      "sectionId": "azure-architecture",
+      "title": "Geography, Region və Availability Zone",
+      "estimatedMinutes": 13,
+      "contentBlocks": [
+        {"type": "text", "text": "Azure dünyanın hər yerində fiziki datacenter-lərə malikdir. Bu datacenter-lər coğrafi və məntiqi olaraq təşkil olunur. Bu strukturu bilmək həm imtahanın əsasıdır, həm də resursları harada yerləşdirəcəyini düzgün seçmək üçün lazımdır."},
+        {"type": "term", "term": "Geography", "definition": "Data residency və compliance sərhədini təyin edən geniş coğrafi sahə (məs. Europe, US). Çox vaxt qanun datanın müəyyən geography-də qalmasını tələb edir."},
+        {"type": "term", "term": "Region", "definition": "Bir-birinə yaxın datacenter qrupunun yerləşdiyi sahə (məs. West Europe, East US). Resurs yaradanda region seçirsən."},
+        {"type": "term", "term": "Availability Zone (AZ)", "definition": "Region daxilində fiziki olaraq ayrı datacenter — ayrı enerji, soyutma və şəbəkə ilə. Datacenter səviyyəli nasazlıqdan qoruyur."},
+        {"type": "term", "term": "Region Pair", "definition": "Hər Azure region eyni geography-də başqa region ilə cütlənir. Yeniləmələr eyni anda hər ikisinə tətbiq olunmur və replikasiya bu cütdən istifadə edir."},
+        {"type": "example", "text": "Yüksək availability üçün tətbiqini bir region daxilində 2-3 Availability Zone-a yay. Bir datacenter işıqsız qalsa, digər zona işləməyə davam edir."},
+        {"type": "diagram", "diagramId": "azure-hierarchy-001"},
+        {"type": "note", "text": "Region = coğrafi sahə. Availability Zone = həmin sahə daxilində fiziki ayrı bina. AZ datacenter nasazlığına, Region Pair isə region fəlakətinə qarşıdır."}
+      ],
+      "quizIds": ["q-011", "q-012", "q-013", "q-067", "q-068"],
+      "flashcardIds": ["fc-008", "fc-009"]
+    },
+    {
+      "id": "lesson-006",
+      "certificationId": "az-900",
+      "sectionId": "azure-architecture",
+      "title": "Resource, Resource Group və ARM",
+      "estimatedMinutes": 12,
+      "contentBlocks": [
+        {"type": "text", "text": "Azure-da yaratdığın hər şey — virtual maşın, verilənlər bazası, şəbəkə — bir 'resurs'-dur. Bu resursları idarə etmək üçün Azure onları məntiqi qruplarda təşkil edir və hamısını mərkəzi bir sistem idarə edir."},
+        {"type": "term", "term": "Resource", "definition": "İdarə edilən hər bir Azure obyekti — VM, Storage Account, SQL Database, VNet və s."},
+        {"type": "term", "term": "Resource Group (RG)", "definition": "Əlaqəli resursları birləşdirən məntiqi konteyner. Resurslar birlikdə yaradılır, idarə olunur və silinir. Hər resurs YALNIZ bir RG-də ola bilər."},
+        {"type": "term", "term": "Azure Resource Manager (ARM)", "definition": "Azure-da bütün resurs əməliyyatlarını (yaratmaq, dəyişmək, silmək) idarə edən mərkəzi qat və API. Portal, CLI, PowerShell — hamısı ARM ilə danışır."},
+        {"type": "term", "term": "ARM Template", "definition": "İnfrastrukturu deklarativ JSON faylı ilə təsvir etmək — Infrastructure as Code (IaC). Eyni mühiti təkrar-təkrar qurmaq üçün."},
+        {"type": "example", "text": "Bir layihənin VM, DB və şəbəkəsini eyni Resource Group-a yığ. İş bitəndə RG-ni sil — bütün resurslar bir anda təmizlənir, heç nə unudulub pul yandırmaz."},
+        {"type": "note", "text": "RG silmək içindəki BÜTÜN resursları silir. Eyni resurs iki RG-də ola bilməz."}
+      ],
+      "quizIds": ["q-014", "q-015", "q-069", "q-070", "q-071"],
+      "flashcardIds": ["fc-010", "fc-011"]
+    },
+    {
+      "id": "lesson-007",
+      "certificationId": "az-900",
+      "sectionId": "azure-architecture",
+      "title": "Subscription və Management Group ierarxiyası",
+      "estimatedMinutes": 11,
+      "contentBlocks": [
+        {"type": "text", "text": "Azure idarəetmə strukturu 4 səviyyəli ierarxiyadan ibarətdir. Yuxarı səviyyədə qoyduğun qayda (policy) və icazə (RBAC) aşağı səviyyələrə avtomatik yayılır. Bu, böyük təşkilatların minlərlə resursu nizamlı idarə etməsinə imkan verir."},
+        {"type": "heading", "text": "İerarxiya (yuxarıdan aşağı)"},
+        {"type": "term", "term": "Management Group", "definition": "Bir neçə subscription-u birlikdə idarə etmək üçün ən yuxarı konteyner. Policy və icazələr buradan aşağı bütün subscription-lara yayılır."},
+        {"type": "term", "term": "Subscription", "definition": "Faturalandırma və giriş sərhədi. Resurslar həmişə bir subscription daxilində yaranır. Xərc limiti və idarəetmə vahidi rolunu oynayır."},
+        {"type": "term", "term": "Resource Group", "definition": "Subscription daxilində resursları qruplaşdıran konteyner."},
+        {"type": "term", "term": "Resource", "definition": "Ən aşağı səviyyə — konkret xidmət (VM, DB və s.)."},
+        {"type": "term", "term": "Azure Tenant", "definition": "Təşkilatın Microsoft Entra ID instansiyası — kimliklər və hesablar burada yaşayır."},
+        {"type": "example", "text": "İri şirkət: 'Dev' və 'Prod' üçün ayrı subscription-lar yaradır, hər ikisini bir Management Group altında yerləşdirib 'yalnız Europe region' policy-ni bir dəfə tətbiq edir — hamısına işləyir."},
+        {"type": "note", "text": "Ardıcıllığı yadda saxla: Management Group → Subscription → Resource Group → Resource. Çoxlu subscription-a eyni qaydanı tətbiq etmək lazımdırsa → Management Group."}
+      ],
+      "quizIds": ["q-016", "q-017", "q-072", "q-073", "q-074"],
+      "flashcardIds": ["fc-012"]
+    },
+    {
+      "id": "lesson-008",
+      "certificationId": "az-900",
+      "sectionId": "compute-storage",
+      "title": "Compute: Virtual Machines, Scale Sets, Availability Sets",
+      "estimatedMinutes": 13,
+      "contentBlocks": [
+        {"type": "text", "text": "Compute xidmətləri tətbiqlərini işlədən emal gücünü (CPU/RAM) təmin edir. Azure-da müxtəlif compute seçimləri var; ən çox nəzarət verən və ən çox məsuliyyət tələb edən isə virtual maşındır."},
+        {"type": "term", "term": "Azure Virtual Machine (VM)", "definition": "IaaS virtual kompüter. OS-i, yenilənmələri və tətbiqi sən idarə edirsən. Köhnə tətbiqlər və tam nəzarət lazım olanda istifadə olunur."},
+        {"type": "term", "term": "VM Scale Set", "definition": "Eyni konfiqurasiyalı VM-lərin avtomatik artıb-azalan (autoscaling) qrupu. Yük çoxalanda yeni VM-lər əlavə olunur."},
+        {"type": "term", "term": "Availability Set", "definition": "VM-ləri ayrı 'fault domain' (ayrı stoyka/enerji) və 'update domain' (ayrı yenilənmə vaxtı) qruplarına yerləşdirir ki, nasazlıq və ya yenilənmə zamanı hamısı eyni anda dayanmasın."},
+        {"type": "term", "term": "Windows Virtual Desktop (AVD)", "definition": "Cloud-da virtual masaüstü (desktop) təcrübəsi — istifadəçilər istənilən yerdən Windows mühitinə qoşulur."},
+        {"type": "example", "text": "Bir veb tətbiq üçün VM Scale Set qur: gündüz trafik çoxalanda 10 VM, gecə 2 VM işləyir — həm performans, həm qənaət."},
+        {"type": "note", "text": "Availability Set = bir datacenter daxilində qoruma (stoyka/yenilənmə). Availability Zone = ayrı datacenter qoruması. Zone daha güclü qorumadır."}
+      ],
+      "quizIds": ["q-018", "q-019", "q-020", "q-075", "q-076"],
+      "flashcardIds": ["fc-013", "fc-014"]
+    },
+    {
+      "id": "lesson-009",
+      "certificationId": "az-900",
+      "sectionId": "compute-storage",
+      "title": "App Service, Containers və Functions",
+      "estimatedMinutes": 14,
+      "contentBlocks": [
+        {"type": "text", "text": "Hər tətbiq üçün virtual maşın saxlamaq həm baha, həm də zəhmətlidir (OS yeniləmək, təhlükəsizlik və s.). Buna görə Azure serveri sənin əvəzinə idarə edən PaaS və serverless seçimləri təklif edir."},
+        {"type": "term", "term": "Azure App Service", "definition": "PaaS — web app və API host etmək üçün. OS və infrastruktura baxmırsan, yalnız kodu yerləşdirirsən. Avtomatik miqyaslanma və SSL daxildir."},
+        {"type": "term", "term": "Azure Container Instances (ACI)", "definition": "Tək bir konteyneri sürətli və serversiz işlətmək üçün ən sadə yol. Orkestrasiya lazım olmayanda idealdır."},
+        {"type": "term", "term": "Azure Kubernetes Service (AKS)", "definition": "Çoxlu konteynerin miqyaslı idarəsi və orkestrasiyası üçün idarəolunan Kubernetes. Mürəkkəb mikroservis sistemləri üçün."},
+        {"type": "term", "term": "Azure Functions", "definition": "Serverless — yalnız bir hadisə (event) baş verəndə işləyən kiçik kod. Hər icraya görə ödəyirsən, boşda dayananda pul vermirsən."},
+        {"type": "example", "text": "İstifadəçi şəkil yükləyəndə avtomatik kiçik şəkil (thumbnail) yaratmaq lazımdır → Azure Functions: fayl gələndə işləyir, bitəndə dayanır."},
+        {"type": "note", "text": "Açar sözlər: 'serveri idarə etmə' → App Service/PaaS. 'hadisəyə cavab, icraya görə ödəniş' → Functions. 'konteyner orkestrasiyası' → AKS."}
+      ],
+      "quizIds": ["q-021", "q-022", "q-023", "q-077", "q-078"],
+      "flashcardIds": ["fc-015", "fc-016"]
+    },
+    {
+      "id": "lesson-010",
+      "certificationId": "az-900",
+      "sectionId": "compute-storage",
+      "title": "Storage: Blob, Disk, File və Tiers",
+      "estimatedMinutes": 12,
+      "contentBlocks": [
+        {"type": "text", "text": "Azure Storage müxtəlif data tipləri üçün ayrı-ayrı xidmətlər təklif edir. Düzgün seçim həm qiymətə, həm performansa təsir edir, ona görə hər birinin nə üçün olduğunu bilmək vacibdir."},
+        {"type": "term", "term": "Blob Storage", "definition": "Qeyri-struktur data — şəkil, video, sənəd, backup — üçün obyekt anbarı. Miqyaslanan və ucuzdur."},
+        {"type": "term", "term": "Disk Storage", "definition": "Azure VM-ləri üçün block-level disklər (sanki kompüterin sabit diski)."},
+        {"type": "term", "term": "File Storage (Azure Files)", "definition": "SMB/NFS protokolu ilə şəbəkə üzərindən paylaşılan fayl sistemi — bir neçə maşın eyni qovluğa çıxa bilər."},
+        {"type": "heading", "text": "Access Tiers (Blob qiymət qatları)"},
+        {"type": "term", "term": "Hot / Cool / Archive", "definition": "Hot = tez-tez oxunan data (yüksək saxlama, aşağı oxu qiyməti). Cool = nadir data (30+ gün). Archive = çox nadir, uzunmüddətli data — ən ucuz saxlama, amma oxumaq saatlar çəkir."},
+        {"type": "example", "text": "Cari istifadəçi şəkilləri → Hot. 6 ay əvvəlki hesabatlar → Cool. 5 il saxlanmalı audit logları → Archive (ən ucuz)."},
+        {"type": "note", "text": "Nadir oxunan, uzunmüddətli, 'ən ucuz' data → həmişə Archive tier."}
+      ],
+      "quizIds": ["q-024", "q-025", "q-079", "q-080", "q-081"],
+      "flashcardIds": ["fc-017", "fc-018"]
+    },
+    {
+      "id": "lesson-011",
+      "certificationId": "az-900",
+      "sectionId": "compute-storage",
+      "title": "Databases: Azure SQL və Cosmos DB",
+      "estimatedMinutes": 11,
+      "contentBlocks": [
+        {"type": "text", "text": "Datanı saxlamağın yolu onun formasından asılıdır. Struktur (cədvəl şəklində) data ilə qeyri-struktur (sxemi dəyişən) data fərqli verilənlər bazaları tələb edir."},
+        {"type": "term", "term": "Structured Data", "definition": "Müəyyən sxem/cədvəl ilə təşkil olunmuş data — sətirlər və sütunlar (məs. müştəri cədvəli)."},
+        {"type": "term", "term": "Unstructured Data", "definition": "Sabit sxemi olmayan data — şəkillər, fayllar, JSON sənədləri."},
+        {"type": "term", "term": "Azure SQL Database", "definition": "İdarəolunan relational (PaaS) verilənlər bazası, SQL Server əsaslı. Struktur data üçün."},
+        {"type": "term", "term": "Cosmos DB", "definition": "Qlobal paylanmış, çox aşağı gecikməli NoSQL verilənlər bazası. Dünya üzrə istifadəçilər və qeyri-struktur data üçün."},
+        {"type": "example", "text": "Mühasibat sistemi (cədvəllər, əlaqələr) → Azure SQL. Dünya üzrə oyun lider cədvəli (anlıq, qlobal) → Cosmos DB."},
+        {"type": "note", "text": "'Qlobal paylanma' və 'aşağı gecikmə (low latency)' açar sözləri → Cosmos DB."}
+      ],
+      "quizIds": ["q-026", "q-027", "q-082", "q-083", "q-084"],
+      "flashcardIds": ["fc-019"]
+    },
+    {
+      "id": "lesson-012",
+      "certificationId": "az-900",
+      "sectionId": "networking",
+      "title": "Virtual Network, Subnet və IP",
+      "estimatedMinutes": 11,
+      "contentBlocks": [
+        {"type": "text", "text": "Azure-da resursların bir-biri və xarici dünya ilə təhlükəsiz əlaqəsi virtual şəbəkə üzərindən qurulur. Bu, fiziki şəbəkənin cloud-dakı qarşılığıdır."},
+        {"type": "term", "term": "Virtual Network (VNet)", "definition": "Azure-da təcrid olunmuş özəl şəbəkə. Resursların bir-biri ilə təhlükəsiz danışdığı sahə."},
+        {"type": "term", "term": "Subnet", "definition": "VNet-i daha kiçik seqmentlərə bölmək — məsələn web təbəqəsini DB təbəqəsindən ayırmaq üçün."},
+        {"type": "term", "term": "VNet Peering", "definition": "İki VNet-i birbaşa, aşağı gecikmə ilə birləşdirmək (sanki bir şəbəkə)."},
+        {"type": "example", "text": "Web serverlərini bir subnet-ə, verilənlər bazasını ayrı subnet-ə qoy. Sonra qaydalarla yalnız web→DB trafikini aç — təhlükəsizlik artır."},
+        {"type": "note", "text": "VNet = təcrid olunmuş özəl şəbəkə. İki VNet-i birləşdirmək → VNet Peering."}
+      ],
+      "quizIds": ["q-028", "q-029", "q-085", "q-086", "q-087"],
+      "flashcardIds": ["fc-020", "fc-021"]
+    },
+    {
+      "id": "lesson-013",
+      "certificationId": "az-900",
+      "sectionId": "networking",
+      "title": "Load Balancer, VPN Gateway, ExpressRoute",
+      "estimatedMinutes": 13,
+      "contentBlocks": [
+        {"type": "text", "text": "Bu üç xidmət şəbəkə əlaqəsinin və yükün idarəsinin əsasıdır. İmtahanda çox vaxt 'on-premises ilə Azure-u necə birləşdirim?' sualı gəlir — burada VPN Gateway və ExpressRoute fərqi həlledicidir."},
+        {"type": "term", "term": "Load Balancer", "definition": "Gələn trafiki çoxlu server arasında bölüşdürür. Bir server yüklənsə, digərinə yönləndirir — həm performans, həm availability."},
+        {"type": "term", "term": "VPN Gateway", "definition": "On-premises datacenter ilə Azure arasında şifrəli bağlantı qurur — amma trafik PUBLIC internet üzərindən keçir."},
+        {"type": "term", "term": "ExpressRoute", "definition": "On-premises ilə Azure arasında özəl, fiziki bağlantı — internetdən KEÇMİR. Daha sürətli, daha sabit, daha təhlükəsiz, amma daha bahalı."},
+        {"type": "example", "text": "Bank həssas əməliyyat datasını köçürür və internetə güvənmir → ExpressRoute. Kiçik şirkət ara-sıra ofisdən Azure-a qoşulur → VPN Gateway kifayətdir."},
+        {"type": "note", "text": "'İnternetdən keçməsin', 'özəl bağlantı', 'maksimum təhlükəsizlik/sürət' → ExpressRoute. 'Şifrəli, internet üzərindən' → VPN Gateway."}
+      ],
+      "quizIds": ["q-030", "q-031", "q-032", "q-088", "q-089"],
+      "flashcardIds": ["fc-022", "fc-023"]
+    },
+    {
+      "id": "lesson-014",
+      "certificationId": "az-900",
+      "sectionId": "networking",
+      "title": "DNS və CDN",
+      "estimatedMinutes": 9,
+      "contentBlocks": [
+        {"type": "text", "text": "İki vacib şəbəkə xidməti: biri adları ünvanlara çevirir, digəri məzmunu istifadəçiyə yaxınlaşdırıb sürətləndirir."},
+        {"type": "term", "term": "Azure DNS", "definition": "Domen adlarını host etmək və onları IP ünvanlara həll etmək (resolve) xidməti. 'example.com' → server IP-si."},
+        {"type": "term", "term": "Content Delivery Network (CDN)", "definition": "Statik məzmunu (şəkil, video, fayl) istifadəçiyə yaxın 'edge' serverlərdə keşləyir, beləliklə yükləmə daha sürətli olur."},
+        {"type": "example", "text": "Avstraliyadakı istifadəçi sənin Avropadakı serverindən video açır. CDN ilə video əvvəlcədən Avstraliyadakı edge serverdə keşlənir — saniyələrlə sürətli açılır."},
+        {"type": "note", "text": "'Qlobal, sürətli statik məzmun çatdırılması' → CDN. 'Ad → IP həlli' → DNS."}
+      ],
+      "quizIds": ["q-033", "q-034", "q-090", "q-091", "q-092"],
+      "flashcardIds": ["fc-024"]
+    },
+    {
+      "id": "lesson-015",
+      "certificationId": "az-900",
+      "sectionId": "security-identity",
+      "title": "Defense in Depth, NSG, Firewall, DDoS",
+      "estimatedMinutes": 13,
+      "contentBlocks": [
+        {"type": "text", "text": "Təhlükəsizlik tək bir divara güvənmir. Müasir yanaşma çoxlu müdafiə qatı qurmaqdır ki, bir qat sınsa, hücumçu hələ də digərləri ilə qarşılaşsın. Buna 'defense in depth' deyilir."},
+        {"type": "term", "term": "Defense in Depth", "definition": "Çoxqatlı müdafiə strategiyası — fiziki, şəbəkə, hesablama, tətbiq və data qatları. Biri sınsa, digəri qoruyur."},
+        {"type": "term", "term": "Network Security Group (NSG)", "definition": "Subnet və ya şəbəkə kartı (NIC) səviyyəsində trafikə icazə/qadağa qaydaları. Hansı port və IP-yə icazə var?"},
+        {"type": "term", "term": "Azure Firewall", "definition": "İdarəolunan, dövlət saxlayan (stateful) şəbəkə firewall xidməti — bütün VNet üçün mərkəzi qoruma."},
+        {"type": "term", "term": "Azure DDoS Protection", "definition": "Həcmli hücumlardan (Distributed Denial of Service — saxta trafik selindən) qoruma."},
+        {"type": "example", "text": "Web serverə yalnız 443 (HTTPS) portuna icazə vermək üçün NSG qaydası qur; qalan bütün portları bağla."},
+        {"type": "note", "text": "NSG = subnet/NIC səviyyəsində sadə icazə/qadağa qaydaları. Azure Firewall = daha güclü, mərkəzi, stateful qoruma."}
+      ],
+      "quizIds": ["q-035", "q-036", "q-037", "q-093", "q-094"],
+      "flashcardIds": ["fc-025", "fc-026"]
+    },
+    {
+      "id": "lesson-016",
+      "certificationId": "az-900",
+      "sectionId": "security-identity",
+      "title": "Entra ID, MFA, Conditional Access, SSO",
+      "estimatedMinutes": 14,
+      "contentBlocks": [
+        {"type": "text", "text": "Cloud-da köhnə 'şəbəkə perimetri' anlayışı zəifləyib — istifadəçilər istənilən yerdən qoşulur. Buna görə müasir təhlükəsizliyin əsas perimetri kimlikdir (identity). Azure-da bunu Microsoft Entra ID idarə edir."},
+        {"type": "term", "term": "Microsoft Entra ID", "definition": "Azure-un kimlik və giriş idarəetmə xidməti (əvvəlki adı Azure Active Directory). İstifadəçi, qrup və tətbiq kimliklərini saxlayır."},
+        {"type": "term", "term": "Authentication (AuthN)", "definition": "Kim olduğunu təsdiqləmək — login prosesi."},
+        {"type": "term", "term": "Authorization (AuthZ)", "definition": "Təsdiqlənmiş istifadəçinin NƏYƏ icazəsi olduğunu təyin etmək."},
+        {"type": "term", "term": "Multifactor Authentication (MFA)", "definition": "İki və ya daha çox amil: bildiyin (parol) + sahib olduğun (telefon kodu) + olduğun şey (barmaq izi). Tək paroldan qat-qat təhlükəsiz."},
+        {"type": "term", "term": "Conditional Access", "definition": "Şərtlərə (yer, cihaz, risk səviyyəsi) görə giriş qaydaları tətbiq etmək — məsələn riskli girişdə MFA tələb etmək."},
+        {"type": "term", "term": "Single Sign-On (SSO)", "definition": "Bir dəfə login ilə bir çox tətbiqə giriş — hər tətbiq üçün ayrı parol lazım deyil."},
+        {"type": "example", "text": "Qayda: ofis şəbəkəsindən girişdə yalnız parol; naməlum ölkədən girişdə həm parol, həm MFA tələb et. Bunu Conditional Access qurur."},
+        {"type": "note", "text": "AuthN = kimsən (login). AuthZ = nəyə icazən var. Şərtə görə qayda → Conditional Access. Bir login, çox tətbiq → SSO."}
+      ],
+      "quizIds": ["q-038", "q-039", "q-040", "q-095", "q-096"],
+      "flashcardIds": ["fc-027", "fc-028"]
+    },
+    {
+      "id": "lesson-017",
+      "certificationId": "az-900",
+      "sectionId": "security-identity",
+      "title": "Key Vault və Microsoft Defender for Cloud",
+      "estimatedMinutes": 10,
+      "contentBlocks": [
+        {"type": "text", "text": "İki vacib təhlükəsizlik xidməti: biri sirləri qoruyur, digəri bütün mühitinin təhlükəsizlik sağlamlığını izləyir."},
+        {"type": "term", "term": "Azure Key Vault", "definition": "Sirləri (parol, API açarı), şifrələmə açarlarını və sertifikatları təhlükəsiz mərkəzi yerdə saxlayan xidmət."},
+        {"type": "term", "term": "Microsoft Defender for Cloud", "definition": "Təhlükəsizlik mövqeyini (posture) qiymətləndirən, zəiflikləri tapan və təhdidlərdən qoruyan xidmət (əvvəlki adı Security Center)."},
+        {"type": "term", "term": "Microsoft Sentinel", "definition": "Cloud-native SIEM — bütün təhlükəsizlik hadisələrini toplayır, analiz edir və hücumları aşkar edir."},
+        {"type": "example", "text": "Verilənlər bazası parolunu kodun içində YAZMA. Key Vault-da saxla, tətbiqə isə ona oxu icazəsi ver — kod açıq qalsa belə parol görünməz."},
+        {"type": "note", "text": "Sirlər/açarlar/sertifikatlar → Key Vault. Təhlükəsizlik sağlamlığı və təhdid qoruması → Defender for Cloud."}
+      ],
+      "quizIds": ["q-041", "q-042", "q-097", "q-098", "q-099"],
+      "flashcardIds": ["fc-029"]
+    },
+    {
+      "id": "lesson-018",
+      "certificationId": "az-900",
+      "sectionId": "governance-compliance",
+      "title": "RBAC, Policy, Locks, Blueprints",
+      "estimatedMinutes": 13,
+      "contentBlocks": [
+        {"type": "text", "text": "Governance (idarəetmə) iki suala cavab verir: kim nəyi edə bilər, və resurslar hansı qaydalara tabe olmalıdır? Bu alətlər böyük təşkilatda nizamı və təhlükəsizliyi saxlayır."},
+        {"type": "term", "term": "RBAC", "definition": "Role-Based Access Control — istifadəçilərə KİMLİK əsasında deyil, ROL əsasında icazə verir (Reader, Contributor, Owner). 'Kim nə edə bilər?'"},
+        {"type": "term", "term": "Azure Policy", "definition": "Resurslara qaydalar tətbiq edir — məsələn 'yalnız Europe region', 'hər resursda məcburi tag'. 'Resurslar hansı qaydaya tabedir?'"},
+        {"type": "term", "term": "Initiative", "definition": "Bir neçə Azure Policy-nin bir məqsəd üçün qruplaşması (məs. bütün təhlükəsizlik qaydaları bir initiative-də)."},
+        {"type": "term", "term": "Resource Lock", "definition": "Resursu təsadüfi silmə/dəyişmədən qoruyan kilid. CanNotDelete (silinə bilməz) və ReadOnly (dəyişdirilə bilməz)."},
+        {"type": "term", "term": "Azure Blueprint", "definition": "Uyğun (compliant) mühitləri təkrar yaratmaq üçün şablon — RG + Policy + RBAC + ARM şablonlarını bir paketdə birləşdirir."},
+        {"type": "example", "text": "Prod verilənlər bazasına CanNotDelete lock qoy. Admin səhvən silmək istəsə belə, Azure imtina edər."},
+        {"type": "note", "text": "RBAC = insanların icazəsi. Policy = resursların qaydaları. Bunlar fərqli işlərdir — qarışdırma!"}
+      ],
+      "quizIds": ["q-043", "q-044", "q-045", "q-100", "q-101"],
+      "flashcardIds": ["fc-030", "fc-031"]
+    },
+    {
+      "id": "lesson-019",
+      "certificationId": "az-900",
+      "sectionId": "governance-compliance",
+      "title": "Monitor, Advisor, Service Health",
+      "estimatedMinutes": 10,
+      "contentBlocks": [
+        {"type": "text", "text": "Resursları yaratmaq işin yarısıdır — onları izləmək və yaxşılaşdırmaq da lazımdır. Azure bunun üçün üç əsas alət təklif edir."},
+        {"type": "term", "term": "Azure Monitor", "definition": "Metrik, log və xəbərdarlıqları (alert) toplayan mərkəzi müşahidə xidməti. 'Resurslarım necə işləyir?'"},
+        {"type": "term", "term": "Azure Advisor", "definition": "Cost, security, reliability, performance və operational excellence üzrə fərdi best-practice tövsiyələr verir. 'Nəyi yaxşılaşdıra bilərəm?'"},
+        {"type": "term", "term": "Azure Service Health", "definition": "Azure xidmətlərinin ümumi statusu və SƏNƏ təsir edən nasazlıq/planlı işlər barədə məlumat. 'Azure tərəfində problem var?'"},
+        {"type": "example", "text": "Advisor sənə 'bu VM həmişə boşdadır, kiçik ölçü ilə əvəz et və ayda 40$ qənaət et' kimi konkret tövsiyə verir."},
+        {"type": "note", "text": "Monitor = sənin resurslarının metriki. Advisor = tövsiyələr. Service Health = Azure-un öz statusu."}
+      ],
+      "quizIds": ["q-046", "q-047", "q-102", "q-103", "q-104"],
+      "flashcardIds": ["fc-032"]
+    },
+    {
+      "id": "lesson-020",
+      "certificationId": "az-900",
+      "sectionId": "governance-compliance",
+      "title": "Compliance, Trust Center və Privacy",
+      "estimatedMinutes": 9,
+      "contentBlocks": [
+        {"type": "text", "text": "Böyük təşkilatlar üçün qanunlara və standartlara uyğunluq (compliance) həlledicidir. Azure yüzlərlə compliance sertifikatına malikdir və bu məlumatları aşkar şəkildə təqdim edir."},
+        {"type": "term", "term": "Trust Center", "definition": "Microsoft-un təhlükəsizlik, privacy və compliance haqqında məlumat mərkəzi — siyasətlər və yanaşmalar burada."},
+        {"type": "term", "term": "Service Trust Portal", "definition": "Konkret audit hesabatlarına və compliance sənədlərinə (ISO, SOC, GDPR) çıxış yeri."},
+        {"type": "term", "term": "Azure Government / Azure China", "definition": "Müəyyən regionlar üçün fiziki olaraq izolə edilmiş Azure mühitləri — xüsusi qanun tələbləri olanlar üçün."},
+        {"type": "example", "text": "Auditor səndən GDPR uyğunluq sənədini istəyir → Service Trust Portal-dan yüklə."},
+        {"type": "note", "text": "Siyasət/yanaşma məlumatı → Trust Center. Faktiki audit sənədləri → Service Trust Portal."}
+      ],
+      "quizIds": ["q-048", "q-049", "q-105", "q-106", "q-107"],
+      "flashcardIds": ["fc-033"]
+    },
+    {
+      "id": "lesson-021",
+      "certificationId": "az-900",
+      "sectionId": "pricing-management",
+      "title": "Xərclərə təsir edən amillər",
+      "estimatedMinutes": 12,
+      "contentBlocks": [
+        {"type": "text", "text": "Azure xərci bir neçə amildən asılıdır. Bunları başa düşmək həm büdcəni idarə etmək, həm də imtahanda 'xərci necə azaldarsan?' suallarına cavab vermək üçün vacibdir."},
+        {"type": "term", "term": "Resource Type & Size", "definition": "Xidmət növü və ölçüsü qiyməti müəyyən edir — böyük VM kiçikdən bahadır, premium DB standartdan bahadır."},
+        {"type": "term", "term": "Region", "definition": "Eyni xidmət fərqli regionlarda fərqli qiymət ola bilər — bəzi regionlar ucuzdur."},
+        {"type": "term", "term": "Bandwidth (Egress/Ingress)", "definition": "Datacenter-dən ÇIXAN trafik (egress) adətən pulludur; DAXİL olan trafik (ingress) çox vaxt pulsuzdur."},
+        {"type": "term", "term": "Reserved Instances", "definition": "1 və ya 3 illik öncədən öhdəlik müqabilində böyük endirim (40-70%-ə qədər) — daimi işləyən yüklər üçün."},
+        {"type": "example", "text": "Prod-da 7/24 işləyən VM-i pay-as-you-go saxlamaq israfdır. 3 illik Reserved Instance al — xərc kəskin azalar."},
+        {"type": "note", "text": "Egress (çıxan) pulludur, ingress (daxil) pulsuzdur. Daimi yük üçün xərc azaltmaq → Reserved Instances."}
+      ],
+      "quizIds": ["q-050", "q-051", "q-108", "q-109", "q-110"],
+      "flashcardIds": ["fc-034", "fc-035"]
+    },
+    {
+      "id": "lesson-022",
+      "certificationId": "az-900",
+      "sectionId": "pricing-management",
+      "title": "Calculator-lar, Cost Management, SLA, Lifecycle",
+      "estimatedMinutes": 14,
+      "contentBlocks": [
+        {"type": "text", "text": "Azure xərci planlamaq və idarə etmək üçün hazır alətlər təklif edir. Həmçinin hər xidmətin etibarlılıq zəmanəti (SLA) və yetkinlik mərhələsi (lifecycle) var."},
+        {"type": "heading", "text": "Xərc alətləri"},
+        {"type": "term", "term": "Pricing Calculator", "definition": "Hələ qurmadığın Azure xidmətlərinin təxmini qiymətini hesablamaq üçün — planlama mərhələsində."},
+        {"type": "term", "term": "TCO Calculator", "definition": "Total Cost of Ownership — mövcud on-premises infrastrukturu Azure ilə müqayisə edib qənaəti göstərir."},
+        {"type": "term", "term": "Cost Management + Billing", "definition": "Real xərcləri izləmək, büdcə qurmaq və limit aşılanda xəbərdarlıq almaq."},
+        {"type": "heading", "text": "SLA və Lifecycle"},
+        {"type": "term", "term": "SLA", "definition": "Service Level Agreement — Microsoft-un zəmanət verdiyi uptime faizi (məs. 99.9%)."},
+        {"type": "term", "term": "Composite SLA", "definition": "Bir neçə xidmət ardıcıl birləşəndə ümumi SLA hesablanır və adətən AŞAĞI düşür (faizlər çarpılır)."},
+        {"type": "term", "term": "Service Lifecycle", "definition": "Preview (ictimai sınaq, SLA YOXdur) → General Availability / GA (tam dəstək, SLA var)."},
+        {"type": "example", "text": "İki xidmət hər biri 99.9% SLA ilə ardıcıl işləsə, ümumi (composite) SLA 99.9% × 99.9% = ~99.8%-ə düşür."},
+        {"type": "note", "text": "Preview xidmətlərin SLA-sı YOXDUR — prod üçün həmişə GA xidmət seç. Planlama → Pricing Calculator; müqayisə → TCO Calculator."}
+      ],
+      "quizIds": ["q-052", "q-053", "q-054", "q-111", "q-112"],
+      "flashcardIds": ["fc-036", "fc-037"]
+    },
+    {
+      "id": "lesson-023",
+      "certificationId": "az-900",
+      "sectionId": "pricing-management",
+      "title": "İdarəetmə alətləri: Portal, CLI, PowerShell, ARM",
+      "estimatedMinutes": 11,
+      "contentBlocks": [
+        {"type": "text", "text": "Azure-u idarə etməyin bir neçə yolu var. Tapşırığa görə uyğununu seçmək vacibdir: əl ilə tək iş üçün qrafik interfeys, təkrarlanan iş üçün isə kod/skript."},
+        {"type": "term", "term": "Azure Portal", "definition": "Brauzer əsaslı qrafik (GUI) interfeys — tək-tək işlər və öyrənmək üçün rahat."},
+        {"type": "term", "term": "Azure CLI", "definition": "Çarpaz-platforma əmr sətri aləti — bash/skript sevənlər üçün (`az` əmrləri)."},
+        {"type": "term", "term": "Azure PowerShell", "definition": "PowerShell əsaslı idarəetmə və avtomatlaşdırma (`Az` modulu)."},
+        {"type": "term", "term": "Azure Cloud Shell", "definition": "Brauzerdə işləyən, heç nə qurmadan hazır gələn CLI/PowerShell mühiti."},
+        {"type": "term", "term": "ARM Templates", "definition": "İnfrastrukturu deklarativ JSON ilə təsvir edən şablon — təkrarlanan, ardıcıl yerləşdirmə (IaC)."},
+        {"type": "example", "text": "Eyni test mühitini hər həftə təmiz qurmaq lazımdırsa, Portal-da əl ilə klikləmə — ARM Template yaz, bir əmrlə eyni mühiti yenidən qur."},
+        {"type": "note", "text": "Tək, sürətli iş → Portal. Avtomatlaşdırma/skript → CLI və ya PowerShell. Təkrarlanan, ardıcıl infrastruktur → ARM Template."}
+      ],
+      "quizIds": ["q-055", "q-056", "q-113", "q-114", "q-115"],
+      "flashcardIds": ["fc-038"]
+    }
+  ]
+}

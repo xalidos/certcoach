@@ -1,0 +1,94 @@
+{
+  "scenarios": [
+    {
+      "id": "sc-001",
+      "certificationId": "az-900",
+      "title": "Deploy a .NET API",
+      "scenario": "Sənin .NET API-n var və server idarə etmək istəmirsən. Hansı Azure xidməti daha uyğundur?",
+      "options": ["Azure VM", "Azure App Service", "Azure Blob Storage", "Azure DNS"],
+      "correctIndex": 1,
+      "explanation": "Azure App Service PaaS xidmətdir və web/API host etmək üçün uyğundur — serveri sən idarə etmirsən."
+    },
+    {
+      "id": "sc-002",
+      "certificationId": "az-900",
+      "title": "Şəkillərin saxlanması",
+      "scenario": "Mobil app yüz minlərlə istifadəçi şəklini yükləyəcək. Harada saxlamalısan?",
+      "options": ["Azure SQL Database", "Azure Blob Storage", "Resource Group", "Key Vault"],
+      "correctIndex": 1,
+      "explanation": "Qeyri-struktur böyük fayllar (şəkil/video) üçün Blob Storage ucuz və miqyaslanandır."
+    },
+    {
+      "id": "sc-003",
+      "certificationId": "az-900",
+      "title": "Hadisəyə əsaslanan kod",
+      "scenario": "Hər fayl yüklənəndə kiçik bir kod işləməlidir. Daimi server saxlamaq istəmirsən, yalnız işləyəndə ödəmək istəyirsən.",
+      "options": ["Azure VM", "Azure Functions", "Azure Kubernetes Service", "App Service Plan"],
+      "correctIndex": 1,
+      "explanation": "Azure Functions serverless-dir — yalnız hadisə baş verəndə işləyir və icra başına ödəyirsən."
+    },
+    {
+      "id": "sc-004",
+      "certificationId": "az-900",
+      "title": "Özəl bağlantı",
+      "scenario": "Bank on-premises datacenter-i Azure-a bağlamaq istəyir, amma trafik internetdən keçməməlidir.",
+      "options": ["VPN Gateway", "ExpressRoute", "VNet Peering", "Azure CDN"],
+      "correctIndex": 1,
+      "explanation": "ExpressRoute internetdən keçməyən özəl, sürətli və təhlükəsiz bağlantı təmin edir."
+    },
+    {
+      "id": "sc-005",
+      "certificationId": "az-900",
+      "title": "Təsadüfi silinmənin qarşısı",
+      "scenario": "Prod resurslarının komanda üzvü tərəfindən səhvən silinməsindən narahatsan. Necə qoruyarsan?",
+      "options": ["RBAC Reader rolu", "Resource Lock (CanNotDelete)", "Azure Policy tag", "NSG qaydası"],
+      "correctIndex": 1,
+      "explanation": "CanNotDelete Resource Lock resursun silinməsinin qarşısını alır, oxuma/dəyişmə isə mümkün qalır."
+    },
+    {
+      "id": "sc-006",
+      "certificationId": "az-900",
+      "title": "Region məhdudiyyəti",
+      "scenario": "Şirkət siyasətinə görə resurslar yalnız West Europe-da yaranmalıdır. Bunu necə məcburi edərsən?",
+      "options": ["RBAC", "Azure Policy", "Resource Lock", "Management Group adı"],
+      "correctIndex": 1,
+      "explanation": "Azure Policy icazəli regionlar kimi qaydaları məcburi tətbiq edir."
+    },
+    {
+      "id": "sc-007",
+      "certificationId": "az-900",
+      "title": "Riskli giriş",
+      "scenario": "İstifadəçi naməlum ölkədən login edəndə əlavə təsdiq (MFA) tələb etmək istəyirsən.",
+      "options": ["Single Sign-On", "Conditional Access", "Key Vault", "Defender for Cloud"],
+      "correctIndex": 1,
+      "explanation": "Conditional Access yer/cihaz/risk şərtlərinə görə MFA kimi qaydalar tətbiq edir."
+    },
+    {
+      "id": "sc-008",
+      "certificationId": "az-900",
+      "title": "Köhnə logların saxlanması",
+      "scenario": "5 il saxlanmalı audit logların var, nadirən oxunur. Ən ucuz seçim hansıdır?",
+      "options": ["Hot tier Blob", "Cool tier Blob", "Archive tier Blob", "Azure SQL"],
+      "correctIndex": 2,
+      "explanation": "Archive tier nadir oxunan, uzunmüddətli data üçün ən ucuzdur."
+    },
+    {
+      "id": "sc-009",
+      "certificationId": "az-900",
+      "title": "Qlobal aşağı gecikmə",
+      "scenario": "Tətbiqin dünya üzrə milyonlarla istifadəçi üçün aşağı gecikməli NoSQL data lazımdır.",
+      "options": ["Azure SQL Database", "Cosmos DB", "Blob Storage", "Azure Files"],
+      "correctIndex": 1,
+      "explanation": "Cosmos DB qlobal paylanmış, aşağı gecikməli NoSQL verilənlər bazasıdır."
+    },
+    {
+      "id": "sc-010",
+      "certificationId": "az-900",
+      "title": "Təkrarlanan mühit",
+      "scenario": "Eyni dev mühitini hər həftə təmiz qurub-dağıtmalısan, həmişə eyni konfiqurasiya ilə.",
+      "options": ["Portal-da əl ilə yaratmaq", "ARM Template", "Azure Monitor", "Reserved Instance"],
+      "correctIndex": 1,
+      "explanation": "ARM Template infrastrukturu kod kimi təsvir edir — təkrarlanan, ardıcıl yerləşdirmə üçün ideal."
+    }
+  ]
+}

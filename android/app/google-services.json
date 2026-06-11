@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "102021779775",
+    "project_id": "certcoach-59f67",
+    "storage_bucket": "certcoach-59f67.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:102021779775:android:672d0f273d1f61d585838a",
+        "android_client_info": {
+          "package_name": "com.certcoach.certcoach"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "102021779775-hi4jj1sua7ctrof6t90djtbb4r3judpo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBi807boqBoEYyEjQgSW1XtNpD6pynWtr0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "102021779775-hi4jj1sua7ctrof6t90djtbb4r3judpo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "102021779775-ha63kmpcc9p5dvaiab5ft51uasp1l2jn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.certcoach.certcoach"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:102021779775:android:30003abfa8a58bc685838a",
+        "android_client_info": {
+          "package_name": "com.xaliq.certcoach"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "102021779775-hi4jj1sua7ctrof6t90djtbb4r3judpo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBi807boqBoEYyEjQgSW1XtNpD6pynWtr0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "102021779775-hi4jj1sua7ctrof6t90djtbb4r3judpo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "102021779775-ha63kmpcc9p5dvaiab5ft51uasp1l2jn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.certcoach.certcoach"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
