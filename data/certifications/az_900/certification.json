@@ -1,0 +1,51 @@
+{
+  "certificationId": "az-900",
+  "title": "Microsoft Azure Fundamentals",
+  "code": "AZ-900",
+  "version": "2.0.0",
+  "description": "Azure-un əsas konseptləri, arxitekturası, compute/storage, networking, təhlükəsizlik, governance, qiymətləndirmə və idarəetmə.",
+  "sections": [
+    {
+      "id": "cloud-concepts",
+      "title": "Cloud Concepts",
+      "order": 1,
+      "lessons": ["lesson-001", "lesson-002", "lesson-003", "lesson-004"]
+    },
+    {
+      "id": "azure-architecture",
+      "title": "Azure Architecture & Components",
+      "order": 2,
+      "lessons": ["lesson-005", "lesson-006", "lesson-007"]
+    },
+    {
+      "id": "compute-storage",
+      "title": "Compute & Storage",
+      "order": 3,
+      "lessons": ["lesson-008", "lesson-009", "lesson-010", "lesson-011"]
+    },
+    {
+      "id": "networking",
+      "title": "Networking",
+      "order": 4,
+      "lessons": ["lesson-012", "lesson-013", "lesson-014"]
+    },
+    {
+      "id": "security-identity",
+      "title": "Security & Identity",
+      "order": 5,
+      "lessons": ["lesson-015", "lesson-016", "lesson-017"]
+    },
+    {
+      "id": "governance-compliance",
+      "title": "Governance & Compliance",
+      "order": 6,
+      "lessons": ["lesson-018", "lesson-019", "lesson-020"]
+    },
+    {
+      "id": "pricing-management",
+      "title": "Pricing, SLA & Management",
+      "order": 7,
+      "lessons": ["lesson-021", "lesson-022", "lesson-023"]
+    }
+  ]
+}
