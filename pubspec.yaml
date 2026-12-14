@@ -68,6 +68,8 @@ flutter:
   assets:
     - assets/data/certifications/az_900/
     - assets/data/certifications/cpsa_f/
+    - assets/data/certifications/cpsa_f/notes/
+    - assets/images/cpsa_f/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

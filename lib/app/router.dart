@@ -13,6 +13,7 @@ import '../features/home/home_screen.dart';
 import '../features/learning_feed/learning_feed_screen.dart';
 import '../features/lessons/lesson_detail_screen.dart';
 import '../features/mock_exam/mock_exam_screen.dart';
+import '../features/notes/notes_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/practice/practice_screen.dart';
 import '../features/progress/progress_screen.dart';
@@ -44,44 +45,61 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginScreen(),
+        path: '/notes',
+        builder: (context, state) => const NotesListScreen(),
+      ),
+      GoRoute(
+        path: '/notes/:index',
+        builder: (context, state) => NotesChapterScreen(
+          index: int.tryParse(state.pathParameters['index'] ?? '') ?? 0,
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             HomeShell(navigationShell: navigationShell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/home',
-              builder: (context, state) => const HomeScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/feed',
-              builder: (context, state) => const LearningFeedScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/courses',
-              builder: (context, state) => const CoursesScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/progress',
-              builder: (context, state) => const ProgressScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/profile',
-              builder: (context, state) => const ProfileScreen(),
-            ),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/home',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/feed',
+                builder: (context, state) => const LearningFeedScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/courses',
+                builder: (context, state) => const CoursesScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/progress',
+                builder: (context, state) => const ProgressScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/profile',
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
         ],
       ),
       GoRoute(
@@ -142,10 +160,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/review-mistakes',
         builder: (context, state) => const ReviewMistakesScreen(),
       ),
-      GoRoute(
-        path: '/saved',
-        builder: (context, state) => const SavedScreen(),
-      ),
+      GoRoute(path: '/saved', builder: (context, state) => const SavedScreen()),
     ],
   );
 });

@@ -8,6 +8,7 @@ import '../../core/models/content_block.dart';
 import '../../core/models/enums.dart';
 import '../../core/models/lesson.dart';
 import '../../core/widgets/interactive_diagram.dart';
+import '../../core/widgets/note_image.dart';
 
 class LessonDetailScreen extends ConsumerWidget {
   const LessonDetailScreen({super.key, required this.lessonId});
@@ -130,6 +131,10 @@ class _ContentBlockView extends StatelessWidget {
         return _TermBlock(block: block);
       case ContentBlockType.diagram:
         return InteractiveDiagram(diagramId: block.diagramId ?? '');
+      case ContentBlockType.image:
+        final asset = block.image;
+        if (asset == null || asset.isEmpty) return const SizedBox.shrink();
+        return NoteImage(asset: asset, caption: block.text);
       case ContentBlockType.unknown:
         return const SizedBox.shrink();
     }

@@ -50,6 +50,7 @@ class HomeScreen extends ConsumerWidget {
               next: next,
               doneCount: done.length,
               lessonCount: cert.lessonCount,
+              hasNotes: cert.notes.isNotEmpty,
             );
           }
           return ListView(
@@ -68,12 +69,11 @@ class HomeScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(cert.code,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium
-                                        ?.copyWith(
-                                            fontWeight: FontWeight.bold)),
+                                Text(
+                                  cert.code,
+                                  style: Theme.of(context).textTheme.titleMedium
+                                      ?.copyWith(fontWeight: FontWeight.bold),
+                                ),
                                 const SizedBox(height: 10),
                                 Wrap(
                                   spacing: 8,
@@ -104,14 +104,14 @@ class HomeScreen extends ConsumerWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('Lvl ${level.level} • ${level.name}',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelLarge),
-                              Text('${level.currentXp}/${level.nextLevelXp} XP',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelSmall),
+                              Text(
+                                'Lvl ${level.level} • ${level.name}',
+                                style: Theme.of(context).textTheme.labelLarge,
+                              ),
+                              Text(
+                                '${level.currentXp}/${level.nextLevelXp} XP',
+                                style: Theme.of(context).textTheme.labelSmall,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 6),
@@ -137,18 +137,18 @@ class HomeScreen extends ConsumerWidget {
               else
                 const Card(
                   child: ListTile(
-                    leading:
-                        Icon(Icons.celebration, color: AppColors.success),
+                    leading: Icon(Icons.celebration, color: AppColors.success),
                     title: Text('Bütün dərslər bitdi! 🎉'),
                     subtitle: Text('Quiz və təkrarla möhkəmləndir.'),
                   ),
                 ),
               const SizedBox(height: 20),
-              Text('Practice',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(fontWeight: FontWeight.bold)),
+              Text(
+                'Practice',
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 12),
               const _PracticeGrid(),
             ],
@@ -176,14 +176,17 @@ class _MissionCard extends StatelessWidget {
               children: [
                 const Icon(Icons.flag, color: AppColors.seed),
                 const SizedBox(width: 8),
-                Text('Bugünkü Missiya',
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  'Bugünkü Missiya',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const Spacer(),
-                Text('$doneCount/${mission.length}',
-                    style: Theme.of(context).textTheme.labelLarge),
+                Text(
+                  '$doneCount/${mission.length}',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
               ],
             ),
             const SizedBox(height: 12),
@@ -211,9 +214,10 @@ class _MissionCard extends StatelessWidget {
                             Text(item.label),
                           ],
                         ),
-                        Text('${item.current}/${item.target}',
-                            style: const TextStyle(
-                                fontWeight: FontWeight.w600)),
+                        Text(
+                          '${item.current}/${item.target}',
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 4),
@@ -222,9 +226,7 @@ class _MissionCard extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: item.progress,
                         minHeight: 5,
-                        color: item.done
-                            ? AppColors.success
-                            : AppColors.seed,
+                        color: item.done ? AppColors.success : AppColors.seed,
                       ),
                     ),
                   ],
@@ -254,21 +256,27 @@ class _ContinueCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Davam et',
-                        style: Theme.of(context).textTheme.labelMedium),
+                    Text(
+                      'Davam et',
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
                     const SizedBox(height: 4),
-                    Text(lesson.title,
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(
+                      lesson.title,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const SizedBox(height: 4),
                     Text('${lesson.estimatedMinutes} dəq'),
                   ],
                 ),
               ),
-              const Icon(Icons.play_circle_fill,
-                  size: 40, color: AppColors.seed),
+              const Icon(
+                Icons.play_circle_fill,
+                size: 40,
+                color: AppColors.seed,
+              ),
             ],
           ),
         ),
@@ -284,14 +292,26 @@ class _PracticeGrid extends StatelessWidget {
     (_PI('Flashcards', Icons.style, '/flashcards', AppColors.success)),
     (_PI('Mock Exam', Icons.assignment, '/mock-exam', AppColors.seed)),
     (_PI('Battle', Icons.bolt, '/battle', AppColors.accent)),
-    (_PI('Scenario Labs', Icons.account_tree, '/scenario-labs',
-        Color(0xFF7C3AED))),
+    (_PI(
+      'Scenario Labs',
+      Icons.account_tree,
+      '/scenario-labs',
+      Color(0xFF7C3AED),
+    )),
     (_PI('Skill Tree', Icons.park, '/skill-tree', AppColors.success)),
-    (_PI('Architecture', Icons.architecture, '/architecture',
-        Color(0xFF0891B2))),
+    (_PI(
+      'Architecture',
+      Icons.architecture,
+      '/architecture',
+      Color(0xFF0891B2),
+    )),
     (_PI('Career', Icons.timeline, '/career', AppColors.accent)),
-    (_PI('Mistakes', Icons.replay_circle_filled, '/review-mistakes',
-        AppColors.danger)),
+    (_PI(
+      'Mistakes',
+      Icons.replay_circle_filled,
+      '/review-mistakes',
+      AppColors.danger,
+    )),
     (_PI('Saved', Icons.bookmark, '/saved', Color(0xFFDB2777))),
   ];
 
@@ -320,10 +340,14 @@ class _PracticeGrid extends StatelessWidget {
                 children: [
                   Icon(item.icon, color: item.color, size: 28),
                   const SizedBox(height: 8),
-                  Text(item.label,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          fontSize: 12, fontWeight: FontWeight.w600)),
+                  Text(
+                    item.label,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -349,8 +373,10 @@ class CertSwitcher extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final current = ref.watch(selectedCertificationProvider);
-    final option = certCatalog.firstWhere((c) => c.id == current,
-        orElse: () => certCatalog.first);
+    final option = certCatalog.firstWhere(
+      (c) => c.id == current,
+      orElse: () => certCatalog.first,
+    );
     return TextButton.icon(
       onPressed: () => showModalBottomSheet<void>(
         context: context,
@@ -359,14 +385,18 @@ class CertSwitcher extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const ListTile(
-                title: Text('Sertifikat seç',
-                    style: TextStyle(fontWeight: FontWeight.bold)),
+                title: Text(
+                  'Sertifikat seç',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
               for (final c in certCatalog)
                 ListTile(
-                  leading: Icon(c.id == current
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked),
+                  leading: Icon(
+                    c.id == current
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_unchecked,
+                  ),
                   title: Text(c.code),
                   subtitle: Text(c.title),
                   onTap: () {
@@ -395,6 +425,7 @@ class _FocusHome extends StatelessWidget {
     required this.next,
     required this.doneCount,
     required this.lessonCount,
+    this.hasNotes = false,
   });
 
   final String certCode;
@@ -402,6 +433,7 @@ class _FocusHome extends StatelessWidget {
   final Lesson? next;
   final int doneCount;
   final int lessonCount;
+  final bool hasNotes;
 
   @override
   Widget build(BuildContext context) {
@@ -420,9 +452,12 @@ class _FocusHome extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(certCode,
-                          style: theme.textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.bold)),
+                      Text(
+                        certCode,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       const SizedBox(height: 6),
                       Text('$doneCount / $lessonCount mövzu keçilib'),
                     ],
@@ -436,16 +471,25 @@ class _FocusHome extends StatelessWidget {
         Card(
           color: AppColors.seed.withValues(alpha: 0.08),
           child: ListTile(
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 10,
+            ),
             leading: const Icon(Icons.today, color: AppColors.seed, size: 32),
-            title: const Text('Bugünkü test',
-                style: TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text(doneCount == 0
-                ? 'Əvvəl bir dərs oxu və "Keçdim" bas.'
-                : 'Keçdiyin mövzulardan 15 sual'),
-            trailing: const Icon(Icons.play_circle_fill,
-                color: AppColors.seed, size: 36),
+            title: const Text(
+              'Bugünkü test',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            subtitle: Text(
+              doneCount == 0
+                  ? 'Əvvəl bir dərs oxu və "Keçdim" bas.'
+                  : 'Keçdiyin mövzulardan 15 sual',
+            ),
+            trailing: const Icon(
+              Icons.play_circle_fill,
+              color: AppColors.seed,
+              size: 36,
+            ),
             onTap: doneCount == 0
                 ? null
                 : () => context.push('/practice?scope=covered&count=15'),
@@ -470,14 +514,34 @@ class _FocusHome extends StatelessWidget {
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
           childAspectRatio: 1.6,
-          children: const [
-            _FocusTile('Test', Icons.quiz, '/practice', AppColors.seed),
-            _FocusTile('Səhvlərim', Icons.replay_circle_filled,
-                '/practice?scope=mistakes&count=20', AppColors.danger),
-            _FocusTile('Mock Exam', Icons.assignment, '/mock-exam',
-                AppColors.accent),
-            _FocusTile('Mövzular', Icons.menu_book, '/courses',
-                AppColors.success, go: true),
+          children: [
+            const _FocusTile('Test', Icons.quiz, '/practice', AppColors.seed),
+            const _FocusTile(
+              'Səhvlərim',
+              Icons.replay_circle_filled,
+              '/practice?scope=mistakes&count=20',
+              AppColors.danger,
+            ),
+            const _FocusTile(
+              'Mock Exam',
+              Icons.assignment,
+              '/mock-exam',
+              AppColors.accent,
+            ),
+            const _FocusTile(
+              'Mövzular',
+              Icons.menu_book,
+              '/courses',
+              AppColors.success,
+              go: true,
+            ),
+            if (hasNotes)
+              const _FocusTile(
+                'Kitab qeydləri',
+                Icons.auto_stories,
+                '/notes',
+                AppColors.seed,
+              ),
           ],
         ),
       ],
@@ -486,8 +550,13 @@ class _FocusHome extends StatelessWidget {
 }
 
 class _FocusTile extends StatelessWidget {
-  const _FocusTile(this.label, this.icon, this.route, this.color,
-      {this.go = false});
+  const _FocusTile(
+    this.label,
+    this.icon,
+    this.route,
+    this.color, {
+    this.go = false,
+  });
   final String label;
   final IconData icon;
   final String route;
@@ -510,8 +579,7 @@ class _FocusTile extends StatelessWidget {
           children: [
             Icon(icon, color: color, size: 28),
             const SizedBox(height: 8),
-            Text(label,
-                style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
           ],
         ),
       ),
