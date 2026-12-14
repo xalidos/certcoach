@@ -9,6 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
     steps:
       - uses: actions/checkout@v4
 
@@ -26,8 +28,6 @@ jobs:
       # SHA-1 registered in Firebase matches and Google sign-in works.
       # Secret ANDROID_DEBUG_KEYSTORE_BASE64 = base64 of ~/.android/debug.keystore.
       - name: Restore debug keystore
-        env:
-          KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
         if: ${{ env.KEYSTORE_B64 != '' }}
         run: |
           mkdir -p ~/.android
