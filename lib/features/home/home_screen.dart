@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme.dart';
+import '../../core/models/cert_catalog.dart';
 import '../../core/models/lesson.dart';
 import '../../core/repositories/content_repository.dart';
 import '../../core/services/mission_engine.dart';
@@ -33,6 +34,7 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Salam, ${user?.displayName ?? 'Learner'} 👋'),
+        actions: const [CertSwitcher()],
       ),
       body: content.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -41,6 +43,15 @@ class HomeScreen extends ConsumerWidget {
           final done = progress?.completedLessons ?? const {};
           final next = _nextLesson(repo, done);
           final cert = repo.certification;
+          if (!cert.gamification) {
+            return _FocusHome(
+              certCode: cert.code,
+              readiness: readiness,
+              next: next,
+              doneCount: done.length,
+              lessonCount: cert.lessonCount,
+            );
+          }
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
@@ -328,4 +339,182 @@ class _PI {
   final IconData icon;
   final String route;
   final Color color;
+}
+
+/// AppBar action that shows the current certification and lets the user
+/// switch. Content and progress reload for the chosen certification.
+class CertSwitcher extends ConsumerWidget {
+  const CertSwitcher({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final current = ref.watch(selectedCertificationProvider);
+    final option = certCatalog.firstWhere((c) => c.id == current,
+        orElse: () => certCatalog.first);
+    return TextButton.icon(
+      onPressed: () => showModalBottomSheet<void>(
+        context: context,
+        builder: (ctx) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const ListTile(
+                title: Text('Sertifikat seç',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
+              ),
+              for (final c in certCatalog)
+                ListTile(
+                  leading: Icon(c.id == current
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_unchecked),
+                  title: Text(c.code),
+                  subtitle: Text(c.title),
+                  onTap: () {
+                    ref
+                        .read(selectedCertificationProvider.notifier)
+                        .select(c.id);
+                    Navigator.pop(ctx);
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+      icon: const Icon(Icons.swap_horiz),
+      label: Text(option.code),
+    );
+  }
+}
+
+/// Home for certifications without gamification (e.g. CPSA-F): read the
+/// next lesson, then test only what was covered.
+class _FocusHome extends StatelessWidget {
+  const _FocusHome({
+    required this.certCode,
+    required this.readiness,
+    required this.next,
+    required this.doneCount,
+    required this.lessonCount,
+  });
+
+  final String certCode;
+  final double readiness;
+  final Lesson? next;
+  final int doneCount;
+  final int lessonCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Row(
+              children: [
+                ReadinessMeter(value: readiness),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(certCode,
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 6),
+                      Text('$doneCount / $lessonCount mövzu keçilib'),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          color: AppColors.seed.withValues(alpha: 0.08),
+          child: ListTile(
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            leading: const Icon(Icons.today, color: AppColors.seed, size: 32),
+            title: const Text('Bugünkü test',
+                style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text(doneCount == 0
+                ? 'Əvvəl bir dərs oxu və "Keçdim" bas.'
+                : 'Keçdiyin mövzulardan 15 sual'),
+            trailing: const Icon(Icons.play_circle_fill,
+                color: AppColors.seed, size: 36),
+            onTap: doneCount == 0
+                ? null
+                : () => context.push('/practice?scope=covered&count=15'),
+          ),
+        ),
+        const SizedBox(height: 12),
+        if (next != null)
+          _ContinueCard(lesson: next!)
+        else
+          const Card(
+            child: ListTile(
+              leading: Icon(Icons.celebration, color: AppColors.success),
+              title: Text('Bütün mövzular keçilib'),
+              subtitle: Text('İndi mock exam ilə yoxla.'),
+            ),
+          ),
+        const SizedBox(height: 20),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
+          childAspectRatio: 1.6,
+          children: const [
+            _FocusTile('Test', Icons.quiz, '/practice', AppColors.seed),
+            _FocusTile('Səhvlərim', Icons.replay_circle_filled,
+                '/practice?scope=mistakes&count=20', AppColors.danger),
+            _FocusTile('Mock Exam', Icons.assignment, '/mock-exam',
+                AppColors.accent),
+            _FocusTile('Mövzular', Icons.menu_book, '/courses',
+                AppColors.success, go: true),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _FocusTile extends StatelessWidget {
+  const _FocusTile(this.label, this.icon, this.route, this.color,
+      {this.go = false});
+  final String label;
+  final IconData icon;
+  final String route;
+  final Color color;
+  final bool go;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () => go ? context.go(route) : context.push(route),
+      child: Container(
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.10),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: color, size: 28),
+            const SizedBox(height: 8),
+            Text(label,
+                style: const TextStyle(fontWeight: FontWeight.w600)),
+          ],
+        ),
+      ),
+    );
+  }
 }

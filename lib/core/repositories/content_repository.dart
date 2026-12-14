@@ -24,6 +24,7 @@ class ContentRepository {
   final Map<String, Question> _questions = {};
   final Map<String, Flashcard> _flashcards = {};
   final Map<String, Scenario> _scenarios = {};
+  final Map<String, String> _lessonOfQuestion = {};
   bool _loaded = false;
 
   Future<void> load() async {
@@ -42,6 +43,12 @@ class ContentRepository {
     for (final e in (questionsJson['questions'] as List<dynamic>)) {
       final q = Question.fromJson(e as Map<String, dynamic>);
       _questions[q.id] = q;
+    }
+
+    for (final lesson in _lessons.values) {
+      for (final qid in lesson.quizIds) {
+        _lessonOfQuestion[qid] = lesson.id;
+      }
     }
 
     final flashJson = await _readJson('flashcards.json');
@@ -80,7 +87,20 @@ class ContentRepository {
   Question? question(String id) => _questions[id];
   List<Question> questionsForLesson(Lesson lesson) =>
       lesson.quizIds.map((id) => _questions[id]).whereType<Question>().toList();
+
+  /// Single-choice questions of [lesson], for the classic lesson quiz.
+  List<Question> singleChoiceQuestionsForLesson(Lesson lesson) =>
+      questionsForLesson(lesson).where((q) => q.isSingle).toList();
   List<Question> get allQuestions => _questions.values.toList();
+
+  /// Single-choice questions only, for screens that render one answer
+  /// (feed, battle, boss fight, lesson quiz).
+  List<Question> get singleChoiceQuestions =>
+      _questions.values.where((q) => q.isSingle).toList();
+
+  /// Lesson whose quiz contains question [questionId].
+  String? lessonIdOfQuestion(String questionId) =>
+      _lessonOfQuestion[questionId];
 
   Flashcard? flashcard(String id) => _flashcards[id];
   List<Flashcard> get allFlashcards => _flashcards.values.toList();

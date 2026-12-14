@@ -230,6 +230,12 @@ class _LessonActions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hasQuiz = lesson.quizIds.isNotEmpty;
+    // Certifications without gamification use the practice engine, which
+    // handles every question type and the repeat logic.
+    final gamified = ref.watch(certificationProvider)?.gamification ?? true;
+    final quizRoute = gamified
+        ? '/lesson/${lesson.id}/quiz'
+        : '/practice?scope=lesson&id=${lesson.id}&count=${lesson.quizIds.length}';
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
@@ -248,15 +254,17 @@ class _LessonActions extends ConsumerWidget {
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size.fromHeight(50),
               ),
-              child: Text(completed ? 'Tamamlandı ✓' : 'Dərsi tamamla'),
+              child: Text(completed
+                  ? (gamified ? 'Tamamlandı ✓' : 'Keçdim ✓')
+                  : (gamified ? 'Dərsi tamamla' : 'Keçdim')),
             ),
           ),
           if (hasQuiz) ...[
             const SizedBox(width: 12),
             Expanded(
               child: FilledButton(
-                onPressed: () => context.push('/lesson/${lesson.id}/quiz'),
-                child: const Text('Quizə keç'),
+                onPressed: () => context.push(quizRoute),
+                child: Text(gamified ? 'Quizə keç' : 'Test et'),
               ),
             ),
           ],

@@ -1,0 +1,79 @@
+{
+  "certificationId": "cpsa-f",
+  "title": "iSAQB Certified Professional for Software Architecture – Foundation Level",
+  "code": "CPSA-F",
+  "version": "2025.1",
+  "description": "iSAQB CPSA-F kurikulumu 2025.1 və kitab qeydləri əsasında dərslər və testlər. Hər mövzunu oxu, 'Keçdim' bas, sonra yalnız keçdiyin mövzulardan test et.",
+  "gamification": false,
+  "exam": {
+    "questionCount": 40,
+    "durationMinutes": 75,
+    "passThreshold": 0.6
+  },
+  "sections": [
+    {
+      "id": "ch1-basics",
+      "title": "1. Əsas anlayışlar (Basic Concepts)",
+      "order": 1,
+      "lessons": [
+        "cpsa-01-01",
+        "cpsa-01-02",
+        "cpsa-01-04",
+        "cpsa-01-06",
+        "cpsa-01-07"
+      ]
+    },
+    {
+      "id": "ch2-requirements",
+      "title": "2. Tələblər və məhdudiyyətlər (Requirements and Constraints)",
+      "order": 2,
+      "lessons": [
+        "cpsa-02-01",
+        "cpsa-02-02",
+        "cpsa-02-03",
+        "cpsa-02-04",
+        "cpsa-02-05"
+      ]
+    },
+    {
+      "id": "ch3-design",
+      "title": "3. Dizayn və inkişaf (Design and Development)",
+      "order": 3,
+      "lessons": [
+        "cpsa-03-01",
+        "cpsa-03-02",
+        "cpsa-03-03",
+        "cpsa-03-04",
+        "cpsa-03-05",
+        "cpsa-03-06",
+        "cpsa-03-07",
+        "cpsa-03-08",
+        "cpsa-03-10"
+      ]
+    },
+    {
+      "id": "ch4-communication",
+      "title": "4. Təsvir və ünsiyyət (Specification and Communication)",
+      "order": 4,
+      "lessons": [
+        "cpsa-04-01",
+        "cpsa-04-02",
+        "cpsa-04-03",
+        "cpsa-04-05",
+        "cpsa-04-06",
+        "cpsa-04-07",
+        "cpsa-04-08"
+      ]
+    },
+    {
+      "id": "ch5-analysis",
+      "title": "5. Analiz və qiymətləndirmə (Analysis and Assessment)",
+      "order": 5,
+      "lessons": [
+        "cpsa-05-01",
+        "cpsa-05-02",
+        "cpsa-05-03"
+      ]
+    }
+  ]
+}

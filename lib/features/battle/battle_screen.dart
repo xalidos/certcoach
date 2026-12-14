@@ -32,7 +32,7 @@ class _BattleScreenState extends ConsumerState<BattleScreen> {
     final repo = ref.read(contentLoadProvider).value;
     if (repo == null) return;
     setState(() {
-      _pool = List.of(repo.allQuestions)..shuffle();
+      _pool = List.of(repo.singleChoiceQuestions)..shuffle();
       _qIndex = 0;
       _score = 0;
       _remaining = _duration;

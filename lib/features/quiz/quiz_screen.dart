@@ -62,7 +62,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       data: (repo) {
         final lesson = repo.lesson(widget.lessonId);
         final questions =
-            lesson == null ? <Question>[] : repo.questionsForLesson(lesson);
+            lesson == null ? <Question>[] : repo.singleChoiceQuestionsForLesson(lesson);
         if (questions.isEmpty) {
           return const Scaffold(
             body: Center(child: Text('Bu dərsdə quiz yoxdur')),

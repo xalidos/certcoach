@@ -14,6 +14,7 @@ import '../features/learning_feed/learning_feed_screen.dart';
 import '../features/lessons/lesson_detail_screen.dart';
 import '../features/mock_exam/mock_exam_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/practice/practice_screen.dart';
 import '../features/progress/progress_screen.dart';
 import '../features/quiz/quiz_screen.dart';
 import '../features/quiz/review_mistakes_screen.dart';
@@ -21,6 +22,7 @@ import '../features/scenario_labs/scenario_labs_screen.dart';
 import '../features/skill_tree/boss_fight_screen.dart';
 import '../features/skill_tree/skill_tree_screen.dart';
 import '../features/shell/home_shell.dart';
+import '../core/services/practice_engine.dart';
 import 'providers.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -95,6 +97,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/flashcards',
         builder: (context, state) => const FlashcardsScreen(),
+      ),
+      GoRoute(
+        path: '/practice',
+        builder: (context, state) {
+          final params = state.uri.queryParameters;
+          return PracticeScreen(
+            scope: practiceScopeFromString(params['scope']),
+            scopeId: params['id'],
+            count: int.tryParse(params['count'] ?? ''),
+          );
+        },
       ),
       GoRoute(
         path: '/mock-exam',

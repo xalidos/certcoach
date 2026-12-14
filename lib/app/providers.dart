@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/models/app_user.dart';
+import '../core/models/cert_catalog.dart';
 import '../core/models/certification.dart';
 import '../core/models/enums.dart';
 import '../core/models/feed_card.dart';
@@ -31,8 +33,40 @@ final authRepositoryProvider = Provider<AuthRepository>(
 final progressRepositoryProvider = Provider<ProgressRepository>((ref) =>
     useFirebase ? FirestoreProgressRepository() : LocalProgressRepository());
 
-final contentRepositoryProvider =
-    Provider<ContentRepository>((ref) => ContentRepository());
+// --- Certification selection -------------------------------------------------
+
+/// Certification restored at startup (see main.dart). Overridden in the
+/// ProviderScope; defaults to AZ-900.
+final initialCertificationIdProvider =
+    Provider<String>((ref) => defaultCertificationId);
+
+/// The certification the user is studying. Content and progress follow it.
+class SelectedCertificationController extends Notifier<String> {
+  static const prefsKey = 'selected_certification';
+
+  @override
+  String build() {
+    final initial = ref.read(initialCertificationIdProvider);
+    return certCatalog.any((c) => c.id == initial)
+        ? initial
+        : defaultCertificationId;
+  }
+
+  Future<void> select(String id) async {
+    if (id == state || !certCatalog.any((c) => c.id == id)) return;
+    state = id;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(prefsKey, id);
+  }
+}
+
+final selectedCertificationProvider =
+    NotifierProvider<SelectedCertificationController, String>(
+        SelectedCertificationController.new);
+
+final contentRepositoryProvider = Provider<ContentRepository>((ref) =>
+    ContentRepository(
+        certificationId: ref.watch(selectedCertificationProvider)));
 
 /// Loads bundled JSON content once; UI watches this to show a loading state.
 final contentLoadProvider = FutureProvider<ContentRepository>((ref) async {
@@ -84,7 +118,8 @@ class ProgressController extends AsyncNotifier<UserProgress> {
     final user = ref.watch(authControllerProvider).value;
     if (user == null) return const UserProgress();
     final repo = ref.watch(progressRepositoryProvider);
-    return repo.load(user.uid);
+    final certId = ref.watch(selectedCertificationProvider);
+    return repo.load(user.uid, certificationId: certId);
   }
 
   String get _today => DateFormat('yyyy-MM-dd').format(DateTime.now());
@@ -109,7 +144,8 @@ class ProgressController extends AsyncNotifier<UserProgress> {
     ref
         .read(rewardEventsProvider.notifier)
         .push(detectRewards(prev, withBadges));
-    await ref.read(progressRepositoryProvider).save(user.uid, withBadges);
+    await ref.read(progressRepositoryProvider).save(user.uid, withBadges,
+        certificationId: ref.read(selectedCertificationProvider));
   }
 
   /// Gamification Engine (PRD §20): award badges based on the new state.
@@ -150,6 +186,7 @@ class ProgressController extends AsyncNotifier<UserProgress> {
     required String topic,
     required int selectedIndex,
     required bool isCorrect,
+    double? score,
   }) async {
     final p = state.value ?? const UserProgress();
     final result = QuizResult(
@@ -158,6 +195,7 @@ class ProgressController extends AsyncNotifier<UserProgress> {
       selectedIndex: selectedIndex,
       isCorrect: isCorrect,
       answeredAt: DateTime.now().toIso8601String(),
+      score: score,
     );
     final next = p.copyWith(
       quizResults: [...p.quizResults, result],
@@ -329,5 +367,11 @@ final mistakeQuestionsProvider = Provider<List<Question>>((ref) {
   }
   final ids = wrongIds.toList()
     ..sort((a, b) => (lastSeen[b] ?? 0).compareTo(lastSeen[a] ?? 0));
-  return ids.map(repo.question).whereType<Question>().toList();
+  // The classic Review Mistakes screen renders single-choice questions only;
+  // multi-select and true/false mistakes are repeated in the practice screen.
+  return ids
+      .map(repo.question)
+      .whereType<Question>()
+      .where((q) => q.isSingle)
+      .toList();
 });
