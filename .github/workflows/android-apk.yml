@@ -1,0 +1,47 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main, ci-android-apk]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # Same SDK line the project was created with (Dart ^3.10.4).
+          # Newer Flutter releases require Gradle 9.3+, which this project doesn't use yet.
+          flutter-version: 3.38.10
+          channel: stable
+          cache: true
+
+      # Optional: sign with the same debug keystore as the developer's PC, so the
+      # SHA-1 registered in Firebase matches and Google sign-in works.
+      # Secret ANDROID_DEBUG_KEYSTORE_BASE64 = base64 of ~/.android/debug.keystore.
+      - name: Restore debug keystore
+        if: ${{ env.KEYSTORE_B64 != '' }}
+        run: |
+          mkdir -p ~/.android
+          echo "$KEYSTORE_B64" | base64 --decode > ~/.android/debug.keystore
+
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certcoach-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30

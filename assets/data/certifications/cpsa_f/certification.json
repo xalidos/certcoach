@@ -75,5 +75,31 @@
         "cpsa-05-03"
       ]
     }
+  ],
+  "notes": [
+    {
+      "title": "Fəsil 1: Giriş (Introduction)",
+      "asset": "assets/data/certifications/cpsa_f/notes/ch1.md"
+    },
+    {
+      "title": "Fəsil 2: Software arxitekturasının əsasları (Software Architecture Fundamentals)",
+      "asset": "assets/data/certifications/cpsa_f/notes/ch2.md"
+    },
+    {
+      "title": "Fəsil 3: Arxitekturanın dizaynı (Designing Software Architectures)",
+      "asset": "assets/data/certifications/cpsa_f/notes/ch3.md"
+    },
+    {
+      "title": "Fəsil 4: Arxitekturanın təsviri və ünsiyyəti (Description and Communication)",
+      "asset": "assets/data/certifications/cpsa_f/notes/ch4.md"
+    },
+    {
+      "title": "Fəsil 5: Arxitektura və keyfiyyət (Software Architectures and Quality)",
+      "asset": "assets/data/certifications/cpsa_f/notes/ch5.md"
+    },
+    {
+      "title": "Fəsil 6: Arxitekt üçün alətlər (Side Note: Tools)",
+      "asset": "assets/data/certifications/cpsa_f/notes/ch6.md"
+    }
   ]
 }

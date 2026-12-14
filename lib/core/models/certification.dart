@@ -51,6 +51,19 @@ class ExamConfig {
   }
 }
 
+/// One chapter of reading notes, stored as a markup file in the assets.
+class NotesChapter {
+  final String title;
+  final String asset;
+
+  const NotesChapter({required this.title, required this.asset});
+
+  factory NotesChapter.fromJson(Map<String, dynamic> json) => NotesChapter(
+        title: json['title'] as String? ?? '',
+        asset: json['asset'] as String,
+      );
+}
+
 class Certification {
   final String certificationId;
   final String title;
@@ -64,6 +77,9 @@ class Certification {
   /// missions, XP) are hidden and the app focuses on lessons and tests.
   final bool gamification;
 
+  /// Optional reading notes (book chapters with pictures).
+  final List<NotesChapter> notes;
+
   const Certification({
     required this.certificationId,
     required this.title,
@@ -73,6 +89,7 @@ class Certification {
     required this.sections,
     this.exam = const ExamConfig(),
     this.gamification = true,
+    this.notes = const [],
   });
 
   factory Certification.fromJson(Map<String, dynamic> json) {
@@ -88,6 +105,9 @@ class Certification {
         ..sort((a, b) => a.order.compareTo(b.order)),
       exam: ExamConfig.fromJson(json['exam'] as Map<String, dynamic>?),
       gamification: json['gamification'] as bool? ?? true,
+      notes: (json['notes'] as List<dynamic>? ?? [])
+          .map((e) => NotesChapter.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 

@@ -9,12 +9,16 @@ class ContentBlock {
   final String? definition;
   final String? diagramId;
 
+  /// Asset path of a picture for [ContentBlockType.image]; [text] is its caption.
+  final String? image;
+
   const ContentBlock({
     required this.type,
     this.text,
     this.term,
     this.definition,
     this.diagramId,
+    this.image,
   });
 
   factory ContentBlock.fromJson(Map<String, dynamic> json) {
@@ -24,6 +28,7 @@ class ContentBlock {
       term: json['term'] as String?,
       definition: json['definition'] as String?,
       diagramId: json['diagramId'] as String?,
+      image: json['image'] as String?,
     );
   }
 }

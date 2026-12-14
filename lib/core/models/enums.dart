@@ -27,7 +27,7 @@ extension DifficultyLabel on Difficulty {
 /// Spaced repetition grade chosen by the user after reviewing a flashcard.
 enum ReviewGrade { again, hard, good, easy }
 
-enum ContentBlockType { text, heading, term, example, note, diagram, unknown }
+enum ContentBlockType { text, heading, term, example, note, diagram, image, unknown }
 
 ContentBlockType contentBlockTypeFromString(String? value) {
   switch (value) {
@@ -43,6 +43,8 @@ ContentBlockType contentBlockTypeFromString(String? value) {
       return ContentBlockType.note;
     case 'diagram':
       return ContentBlockType.diagram;
+    case 'image':
+      return ContentBlockType.image;
     default:
       return ContentBlockType.unknown;
   }

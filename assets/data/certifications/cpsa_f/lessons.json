@@ -39,6 +39,11 @@
           "text": "Nümunə: ASP.NET Core Web API, mobil tətbiq, Azure SQL bazası, appsettings.json, Bicep deploy skriptləri və arxitektura sənədi birlikdə bir software-intensive system-dir. Sifariş qəbul etmək kimi əsas vəzifəni proqram hissələri yerinə yetirir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-02-system-categories.webp",
+          "text": "Proqram sistemlərinin 3 əsas kateqoriyası"
+        },
+        {
           "type": "heading",
           "text": "Təriflərin ortaq nöqtələri"
         },
@@ -104,6 +109,11 @@
           "definition": "Building block-un xüsusi forması. Hər component building block-dur, amma hər building block component deyil. 'Component' sözü fərqli adamlar üçün fərqli məna daşıdığından (UML component, package, JavaBean) ümumi termin building block-dur."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-04-building-block-sizes.webp",
+          "text": "Building block ölçüləri. Qeyd: \"Other\" qrupu (skript, konfiqurasiya, DB cədvəli) ölçücə böyük deyil, sadəcə ayrı növdür"
+        },
+        {
           "type": "heading",
           "text": "Interface"
         },
@@ -148,6 +158,16 @@
           "text": ".NET nümunəsi: OrderService sinfi IOrderService-i təqdim edir (provided), işləmək üçün IPaymentGateway və IOrderRepository tələb edir (required). Program.cs-də DI container bunları bir-birinə bağlayır: bu, configuration-dır. IPaymentGateway üçün Stripe implementasiyasını başqa provayderlə əvəz etmək interchangeability-dir, OrderService-in kodu dəyişmir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-05-provided-required-interfaces.webp",
+          "text": "Provided (lollipop) və required (socket) interface-lər"
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-07-hierarchical-decomposition.webp",
+          "text": "İyerarxik bölmə: white box daxilində alt bloklar, interface delegation və eyni blokun təkrar istifadəsi"
+        },
+        {
           "type": "heading",
           "text": "Building block-a 3 baxış"
         },
@@ -167,6 +187,11 @@
           "definition": "Daxili struktur görünür: alt bloklar, onların konfiqurasiyası, xarici interfeyslərin içəriyə necə ötürüldüyü. Bloku implementasiya edənin baxışıdır. UML: composite structure diagram."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-06-black-gray-white-box.webp",
+          "text": "Building block-a 3 baxış: black box, gray box, white box"
+        },
+        {
           "type": "heading",
           "text": "Interfeysi kim müəyyən edir?"
         },
@@ -181,6 +206,11 @@
         {
           "type": "note",
           "text": "Adapter yalnız paralel inkişaf üçün müvəqqəti qoyulubsa, onu sonra götürmək üçün refactoring vaxtını planlaşdır. Əks halda müvəqqəti həll daimi olur."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-08-who-defines-interface.webp",
+          "text": "Interface-i kim müəyyən edir: 4 variant. Qeyd: UML-də provided interface lollipop (dairə), required interface isə socket (yarımdairə) ilə çəkilir"
         },
         {
           "type": "heading",
@@ -233,6 +263,11 @@
           "text": "Uğurun iki əsas amili requirements engineering və architecture design-dır. Hər ikisi risklidir, çünki uzunmüddətli təsiri olan qərarlar layihənin əvvəlində, bilik hələ az olanda verilir, nəticələri isə xeyli sonra görünür. Arxitektura magic rectangle-ın 4 parametrinin hamısına birbaşa təsir edir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-01-magic-rectangle.webp",
+          "text": "Magic rectangle: vaxt, xərc, funksionallıq və keyfiyyət bir-birini çəkir"
+        },
+        {
           "type": "heading",
           "text": "Daşıyıcı divarlar: arxitektura dəyişiklik üçün çərçivədir"
         },
@@ -247,6 +282,11 @@
         {
           "type": "note",
           "text": "Yaxşı arxitektura mövcud funksiyaları dəyişməyi və yeni funksiya əlavə etməyi mövcud keyfiyyəti pozmadan asanlaşdırır."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-03-load-bearing-walls.webp",
+          "text": "Yükdaşıyan divar kimi: arxitektura qərarlarını sonradan dəyişmək çətin və bahalıdır"
         },
         {
           "type": "heading",
@@ -330,6 +370,11 @@
         {
           "type": "example",
           "text": "Nümunə: operations komandası üçün deployment view Azure App Service, Azure SQL və Key Vault-u göstərir, class-lar orada yoxdur. Developer-lər üçün building block view isə Booking, Payment və Customer modullarını və onların interfeyslərini göstərir."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-09-iso-42010-model.webp",
+          "text": "ISO/IEC/IEEE 42010 konseptual modeli (sadələşdirilmiş)"
         },
         {
           "type": "heading",
@@ -425,12 +470,22 @@
           "text": "İterasiya: arxitekt bütün vəzifələrdə iterasiyaya ehtiyacı özü görməli və uyğun feedback imkanları axtarmalıdır. Arxitektura bir dəfə çəkilib unudulan şey deyil."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-14-architect-bridge.webp",
+          "text": "Arxitekt tələblər (biznes) ilə həll (developer-lər) arasında körpüdür"
+        },
+        {
           "type": "heading",
           "text": "Twin Peaks: tələblər və arxitektura birlikdə"
         },
         {
           "type": "text",
           "text": "Requirements engineering və architecture design-ı ayrı-ayrı aparmaq kifayət deyil. Twin Peaks modelinə (Nuseibeh) görə iki 'zirvə' paralel olaraq ümumidən detala doğru inkişaf edir və bir-birinə daim təsir edir. Səbəbləri: tələblərin xərcini real qiymətləndirmək yalnız ilkin arxitektura olanda mümkündür; xərci görən müştəri bəzən bəzi tələblərdən imtina edir; fərqli dizayn variantları tələblərin kifayət qədər dəqiq olmadığını üzə çıxarır."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-12-twin-peaks.webp",
+          "text": "Twin Peaks: tələblər və arxitektura paralel, ümumidən detala doğru inkişaf edir"
         },
         {
           "type": "heading",
@@ -459,6 +514,11 @@
           "type": "term",
           "term": "4. İmplementasiyanı müşayiət və yoxlama",
           "definition": "Arxitekturanı hər kəsə uyğun detal səviyyəsində izah etmək, implementasiya zamanı problemləri, təkmilləşdirmələri və xətaları birlikdə müəyyən etmək."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-13-design-activities.webp",
+          "text": "Dizaynın 4 bərabərhüquqlu fəaliyyəti, sabit ardıcıllıq yoxdur"
         },
         {
           "type": "heading",
@@ -495,6 +555,11 @@
         {
           "type": "example",
           "text": ".NET nümunəsi: style = Clean Architecture, ASP.NET Core Web API + Angular SPA. Infrastructure = Azure App Service + Azure SQL + Redis. A-architecture = Booking, Payment, Customer modulları. T-architecture = EF Core ilə persistence, Serilog ilə logging, JWT ilə authentication, ümumi audit mexanizmi. Booking modulu audit-i özü yazmır, T-səviyyədəki ümumi həlli işlədir."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-10-architecture-levels.webp",
+          "text": "Kitabdakı arxitektura səviyyələri: style, infrastructure, A- və T-architecture"
         },
         {
           "type": "heading",
@@ -637,6 +702,11 @@
           "text": "İstismarla (operations) əlaqə çox vaxt unudulur və bu, deploy zamanı böyük problemlərə səbəb olur. Operations-ı erkən cəlb et."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-11-environment-areas.webp",
+          "text": "Arxitekturanın 4 ətraf sahəsi: hər əlaqə iki tərəflidir"
+        },
+        {
           "type": "heading",
           "text": "Töhfəni stakeholder-ə uyğunlaşdırmaq"
         },
@@ -651,6 +721,11 @@
         {
           "type": "text",
           "text": "Arxitekt həm də layihə meneceri ilə planlama və risk analizində, tester-lərlə test strategiyasında, enterprise architect-lərlə şirkət standartlarına uyğunluqda işləyir."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/02-15-architect-roles.webp",
+          "text": "Arxitektin əlaqədə olduğu rollar (LG 1-5)"
         },
         {
           "type": "heading",
@@ -911,6 +986,11 @@
           "definition": "Arxitekturaya təsir edən istənilən amil: tələblər, məhdudiyyətlər, trendlər. Kateqoriyalara bölmək onların təsirini və nə qədər sabit olduğunu qiymətləndirməyə kömək edir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-02-influencing-factors.webp",
+          "text": "Dizayna təsir edən amillərin 4 kateqoriyası"
+        },
+        {
           "type": "heading",
           "text": "1. Məhsulla bağlı amillər (product) · R1"
         },
@@ -1053,6 +1133,11 @@
           "text": "2023-cü ildə ISO 25010-un yeni versiyası çıxıb, bəzi adlar dəyişib (məs. 'interaction capability', əlavə 'safety'). İmtahan üçün əsas fikir: taksonomiyalar var, ISO 25010 ən məşhurudur və keyfiyyəti xüsusiyyətlərə bölür."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/05-02-iso25010.webp",
+          "text": "ISO/IEC 25010 (2011) keyfiyyət modeli, bəzi alt xüsusiyyətlərlə"
+        },
+        {
           "type": "heading",
           "text": "Funksionallıq və keyfiyyət"
         },
@@ -1107,6 +1192,11 @@
         {
           "type": "text",
           "text": "Kitab başqa nümunələr də verir: flexibility ↔ performance (abstraksiya qatları sürəti azaldır), performance ↔ vaxtında bitirmə. Sadəlik isə başa düşülməni artırır, yəni burada ziddiyyət yoxdur. Bütün keyfiyyətləri eyni anda maksimum etmək olmaz, ona görə prioritetlər balanslaşdırılmalıdır."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/05-03-quality-tradeoffs.webp",
+          "text": "Keyfiyyət xüsusiyyətləri arasında trade-off-lar"
         },
         {
           "type": "heading",
@@ -1202,6 +1292,11 @@
         {
           "type": "example",
           "text": "Performance nümunəsi: 'Kampaniya günü saniyədə 500 sorğu yükündə (context) istifadəçi məhsul axtarır (stimulus); API nəticələri qaytarır (response); sorğuların 95%-i 1 saniyədən tez cavablanır (response measure).'"
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/05-05-scenario-elements.webp",
+          "text": "Keyfiyyət scenario-sunun 6 elementi"
         },
         {
           "type": "heading",
@@ -1549,6 +1644,11 @@
           "text": "Onlayn rezervasiya backend-i (ASP.NET Core):\nSəviyyə 0 (black box): 'Booking System'. Provided: REST API. Required: SQL Server, ödəniş provayderi, email servisi.\nSəviyyə 1 (white box): Search, Booking, Payments, Notifications modulları.\nSəviyyə 2 (yalnız Payments açılır): PaymentsController, PaymentService, IPaymentGateway və onun Stripe adapteri. REST API-nin /payments hissəsi PaymentsController-ə delegate olunur."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-01-design-process.webp",
+          "text": "Dizayn prosesi: 4 abstraksiya səviyyəsi və 4 iterativ fəaliyyət"
+        },
+        {
           "type": "heading",
           "text": "Üç view: qısa baxış"
         },
@@ -1707,6 +1807,11 @@
           "text": "Yeni sifariş sistemi: top-down ilə sistemi Orders, Payments, Notifications modullarına bölürsən, sonra Orders-i daha kiçik hissələrə. Eyni zamanda bottom-up: şirkətdə artıq Azure Service Bus üçün yazılmış messaging kitabxanası və hazır ödəniş SDK-sı var; əvvəlcə onların üstündə kiçik prototip qurub işlədiyini yoxlayırsan, sonra Notifications modulunu onun üzərində qurursan."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-03-top-down-bottom-up.webp",
+          "text": "Top-down (bölərək) və bottom-up (birləşdirərək) dizayn"
+        },
+        {
           "type": "heading",
           "text": "View-based architecture development"
         },
@@ -1769,6 +1874,11 @@
           "text": "Relevantlıq xəritəsi:\nR1: modularization (information hiding, encapsulation, separation of concerns, loose but sufficient coupling, high cohesion, open/closed principle, dependency inversion).\nR2: abstraction, conceptual integrity (oxşar problemlərə uniform həll), expect errors (Postel's law-un ümumiləşdirilməsi).\nR3: least surprise, Liskov, KISS/YAGNI/DRY, robust/resilient design, SOLID bütövlükdə."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-04-degraded-design.webp",
+          "text": "Deqradasiyaya uğramış dizaynın 3 simptomu"
+        },
+        {
           "type": "heading",
           "text": "Abstraction (abstraksiya) · R2"
         },
@@ -1794,6 +1904,11 @@
         {
           "type": "example",
           "text": "ASP.NET Core-da kod ILogger<T>, IEmailSender və ya IOptions<SmtpSettings> kimi abstraksiyalardan istifadə edir. Arxada konkret implementasiya (Serilog, SMTP, SendGrid, appsettings.json və ya Azure Key Vault) dəyişə bilər, istifadə edən kod dəyişmir."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-08-liskov-substitution.webp",
+          "text": "LSP pozuntusu: Penguin, Bird-ün yerinə işlədilə bilmir"
         },
         {
           "type": "heading",
@@ -1849,6 +1964,11 @@
           "text": "Klassik hədəf cütü: low coupling, high cohesion. Modullar arasında az və zəif əlaqə, modulun içində güclü məntiqi bütövlük. Zəif coupling çox vaxt yüksək cohesion ilə birlikdə gəlir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-05-coupling-cohesion.webp",
+          "text": "Pis: sıx coupling, zəif cohesion. Yaxşı: zəif coupling, yüksək cohesion"
+        },
+        {
           "type": "term",
           "term": "Open/closed principle (OCP)",
           "definition": "Bertrand Meyer, 1988: modul genişlənmə üçün açıq, dəyişiklik üçün qapalı olmalıdır. Qapalı: mövcud interface və kod dəyişmir, risksiz istifadə olunur. Açıq: yeni davranış əvvəlcədən nəzərdə tutulmuş extension point-lər vasitəsilə əlavə olunur. Həll vasitəsi: abstraksiya və polymorphism."
@@ -1869,6 +1989,11 @@
         {
           "type": "text",
           "text": "DIP-in faydası: building block-ları əvəz etmək asanlaşır, mock-larla unit test yazmaq mümkün olur, yeni platforma əlavə etmək mövcud kodu dəyişmir."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-06-dependency-inversion.webp",
+          "text": "DIP: əvvəl və sonra; hər iki tərəf abstraksiyadan asılıdır"
         },
         {
           "type": "heading",
@@ -2175,6 +2300,11 @@
           "text": "Dependency injection (DI) asılılıqları xaricə çıxarmağın ən məşhur üsuludur, amma bu LG-də R3-dür (imtahanda soruşulmur). DI container obyektləri yaradır və ötürür, sinif yalnız interfeysi tanıyır."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-09-dependency-injection.webp",
+          "text": "Dependency injection: container obyektləri yaradır və ötürür"
+        },
+        {
           "type": "heading",
           "text": "Dövri asılılıqlar (cyclic dependencies)"
         },
@@ -2193,6 +2323,11 @@
         {
           "type": "example",
           "text": "Nümunə (.NET): bir solution-da layihələr arası dövri referans compiler tərəfindən qadağandır, amma bir layihə daxilində namespace-lər arasında dövr asanlıqla yaranır. NetArchTest kimi arxitektura testləri ilə xUnit-də 'Domain Infrastructure-dən asılı olmamalıdır' qaydasını yoxlamaq olar."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-07-cyclic-dependency.webp",
+          "text": "Dövri asılılıq və onun interface ilə qırılması"
         },
         {
           "type": "heading",
@@ -2364,6 +2499,16 @@
           "text": "Pattern özlüyündə 'yaxşı' və ya 'pis' deyil. O, müəyyən kontekstdə müəyyən keyfiyyətlərə nail olmağa kömək edir və başqa keyfiyyətlərdən güzəşt tələb edir. Ona görə 'bu best practice-dir' arqumenti kifayət deyil: pattern sənin keyfiyyət məqsədlərinə və kontekstinə uyğun olmalıdır. Pattern-lər həm də komanda üçün ortaq lüğətdir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-12-pipes-and-filters.webp",
+          "text": "Pipes and filters"
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-15-monolith-soa-microservices.webp",
+          "text": "Modular monolith, SOA və microservices"
+        },
+        {
           "type": "heading",
           "text": "Kateqoriyalar və mənbələr"
         },
@@ -2409,6 +2554,11 @@
         {
           "type": "example",
           "text": "Nümunə (.NET): Presentation (ASP.NET Core controller-lər) → Application (servislər, biznes qaydaları) → Data access (EF Core, repository-lər). Controller birbaşa DbContext-ə müraciət edirsə, bu layer bridging-dir: tez yazılır, amma presentation artıq data access-ə bağlanır. 'Müştəriyə doğum tarixi sahəsi əlavə et' tapşırığı isə entity, DTO, servis və view-a, yəni bütün qatlara toxunur."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/03-11-layers.webp",
+          "text": "Qatlı arxitektura: yalnız birbaşa alt qatdan istifadə; qat atlamaq pozuntudur"
         },
         {
           "type": "heading",
@@ -2563,6 +2713,11 @@
         {
           "type": "text",
           "text": "Başqa tipik konseptlər: logging və monitoring, security (authentication, authorization, məxfilik), internationalization (i18n), konfiqurasiya, caching, deployment."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-11-crosscutting-concepts.webp",
+          "text": "Cross-cutting konseptlər bütün building block-ları kəsir"
         },
         {
           "type": "heading",
@@ -2902,6 +3057,11 @@
           "definition": "Class-ların statik strukturu və əlaqələri. Əlaqələr: association (sadə əlaqə), aggregation (bütöv-hissə, whole-part), generalization/specialization (irsiyyət). Kardinallıq: 1:1, 1:n, m:n. Arxitekturada əsasən dəqiqləşdirmə səviyyəsində işlədilir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-02-uml-class-relations.webp",
+          "text": "UML class diaqramında əlaqə növləri"
+        },
+        {
           "type": "term",
           "term": "Package diagram",
           "definition": "Elementlərin məntiqi qruplaşdırılması. Komponentlərlə birlikdə yuxarı səviyyəli building block view üçün əlverişlidir."
@@ -2910,6 +3070,11 @@
           "type": "term",
           "term": "Component diagram",
           "definition": "Building block-ların ümumi mənzərəsi. Komponentlər aydın interface-lər vasitəsilə qoşulur: provided interface (təqdim etdiyi) və required interface (istifadə etdiyi). Port da göstərilə bilər."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-03-uml-component.webp",
+          "text": "UML component diaqramı: provided və required interface-lər, port"
         },
         {
           "type": "term",
@@ -2930,6 +3095,11 @@
           "definition": "Building block instance-ları arasında mesaj mübadiləsi. Tərəflər yuxarıda soldan sağa, zaman yuxarıdan aşağı gedir. Hər tərəfin lifeline-ı (qırıq şaquli xətt) var. Sinxron və asinxron çağırışlar fərqli oxlarla çəkilir. Böyüməsin deyə başqa (nested) diaqrama istinad etmək olar."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-04-uml-sequence.webp",
+          "text": "UML sequence diaqramı. Qeyd: düzgün variantda charge() çağırışı alt fragmentindən əvvəl olmalıdır"
+        },
+        {
           "type": "term",
           "term": "Activity diagram",
           "definition": "Element daxilindəki ardıcıllıqlar: alqoritm, control flow, data flow. Başlanğıc nöqtəsi, son nöqtə, addımlar, qərar (branching), fork və join olur."
@@ -2941,6 +3111,11 @@
         {
           "type": "example",
           "text": "ASP.NET Core sequence diaqramı: OrdersController -> PlaceOrderHandler (MediatR) -> IInventoryService (sinxron) -> IOrderRepository; sonra background worker OrderPlaced hadisəsini Azure Service Bus-a asinxron göndərir. Asinxron ox fərqli çəkilir."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-05-uml-activity.webp",
+          "text": "UML activity diaqramı: qərar, fork və join"
         },
         {
           "type": "heading",
@@ -3002,6 +3177,11 @@
           "text": "iSAQB praktikada sübut olunmuş dörd view götürür: context, building block, runtime, deployment. Bunlar arc42 şablonuna əsaslanır. Hər view növü sənəddə bir neçə dəfə də ola bilər (məsələn, sistemin ayrı hissələri üçün)."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-01-four-views.webp",
+          "text": "iSAQB-nin 4 əsas view-u. Qeyd: runtime view building block-ları \"dəqiqləşdirmir\", onların ssenaridə birgə işini göstərir"
+        },
+        {
           "type": "heading",
           "text": "1. Context view (kontekst görünüşü)"
         },
@@ -3026,6 +3206,11 @@
         {
           "type": "example",
           "text": "Onlayn mağazanın business konteksti: Müştəri (browser) -> [OnlineShop] -> ödəniş provayderi, kuryer API, ERP (Logo), e-poçt servisi. Hər ox üçün cədvəl: ad ('Sifarişi ERP-yə ötür'), növ (REST, batch fayl, mesaj növbəsi), format (JSON, CSV), sinxron/asinxron, protokol (HTTPS, SFTP, AMQP). Technical kontekstdə əlavə: Azure App Service, Azure SQL, Service Bus, firewall, VPN."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-06-context-view.webp",
+          "text": "Context view: sistem qara qutu kimi və xarici tərəflər"
         },
         {
           "type": "heading",
@@ -3060,6 +3245,11 @@
           "text": "Nömrələnmiş siyahı ilə runtime ssenari: 1) OrdersController POST sorğusunu alır və PlaceOrderCommand göndərir. 2) PlaceOrderHandler stoku IInventoryService ilə yoxlayır. 3) Handler sifarişi IOrderRepository ilə yazır və outbox-a OrderPlaced əlavə edir. 4) Worker hadisəni Azure Service Bus-a asinxron göndərir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-08-runtime-view.webp",
+          "text": "Runtime view: checkout ssenarisi"
+        },
+        {
           "type": "heading",
           "text": "4. Deployment view (infrastruktur görünüşü)"
         },
@@ -3074,6 +3264,11 @@
         {
           "type": "example",
           "text": "Azure deployment: Front Door -> App Service (Linux, .NET 8, Shop.Web container image) HTTPS ilə; App Service -> Azure SQL (TDS, Private Endpoint); Shop.Worker Azure Functions-da -> Service Bus (AMQP). Bicep fayllarına və CI/CD pipeline-a istinad."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-09-deployment-view-azure.webp",
+          "text": "Deployment view: Azure nümunəsi"
         },
         {
           "type": "heading",
@@ -3126,6 +3321,16 @@
         {
           "type": "note",
           "text": "R3 (imtahanda soruşulmur): əlavə view-lar mümkündür, məsələn data view (ER modeli), menecment üçün 'big picture', ekran maketləri; hər biri əlavə xərcdir. arc42 şablonu 12 bölmədən ibarətdir və Kruchten-in 4+1 modelindən törəyib: logical, development, process (≈ runtime), physical (≈ deployment) view-lar + scenarios. SAGA Almaniyanın e-government standartıdır."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-07-building-block-refinement.webp",
+          "text": "Building block view-un səviyyə-səviyyə dəqiqləşdirilməsi"
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-10-blackbox-whitebox-template.webp",
+          "text": "Black box və white box şablonları"
         },
         {
           "type": "heading",
@@ -3482,6 +3687,11 @@
           "text": "Praktika: ADR-ləri docs/adr qovluğunda Markdown kimi kodla birlikdə saxla. Yeni ADR pull request ilə gəlir və komanda onu review edir; bu, həm sənədləşmə, həm də çatdırma vasitəsidir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/04-13-adr.webp",
+          "text": "ADR quruluşu: hər qərar üçün ayrıca qeyd"
+        },
+        {
           "type": "heading",
           "text": "İmtahan üçün vacib"
         },
@@ -3566,6 +3776,11 @@
         {
           "type": "text",
           "text": "Arxitektin işi dövr şəklindədir: tələbləri aydınlaşdır → dizayn et → qərar ver → kommunikasiya et → implementasiyanı izlə → qiymətləndir. Qiymətləndirmə addımı üç işdən ibarətdir: analiz et, nəticəni sənədləşdir, qiymət ver. Sonra dövr yenidən başlayır. Yəni analiz bir dəfəlik iş deyil, təkrarlanır."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/05-01-analysis-in-cycle.webp",
+          "text": "Analizin dizayn dövründəki yeri: keyfiyyət və kəmiyyət yanaşmaları"
         },
         {
           "type": "heading",
@@ -3697,6 +3912,11 @@
           "text": "Nümunə (.NET): Contracts layihəsini 12 layihə istifadə edir (Ca = 12), özü isə heç nədən asılı deyil (Ce = 0). Bu modul stabildir və əsasən interfeyslərdən ibarət olmalıdır. Ona yeni asılılıq əlavə etmək və ya interfeysi qırmaq 12 layihəyə təsir edir."
         },
         {
+          "type": "image",
+          "image": "assets/images/cpsa_f/05-08-instability-abstractness.webp",
+          "text": "Instability və abstractness: main sequence və ondan uzaqlıq (D)"
+        },
+        {
           "type": "heading",
           "text": "Scenario əsaslı analiz necə aparılır"
         },
@@ -3707,6 +3927,21 @@
         {
           "type": "example",
           "text": "Nümunə: scenario 'Black Friday-də 1000 paralel istifadəçi var, məhsul axtarışı 95% hallarda 1 saniyədən tez cavab verir'. Gəzinti: axtarış birbaşa Azure SQL-ə LIKE sorğusu ilə gedir, cache yoxdur. Risk: yük altında DB darboğaz olur. Tədbir: Azure AI Search və ya Redis cache, sonra Azure Load Testing ilə yoxlamaq."
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/05-04-quality-tree.webp",
+          "text": "Quality tree: budaqlar, yarpaqlarda scenario-lar və (biznes, texniki) prioritetləri"
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/05-07-risk-sensitivity-tradeoff.webp",
+          "text": "Risk, non-risk, sensitivity point və trade-off point. Trade-off-da hər iki göstərici (security və latency) artır"
+        },
+        {
+          "type": "image",
+          "image": "assets/images/cpsa_f/05-06-atam.webp",
+          "text": "ATAM: fazalar, girişlər və nəticələr"
         },
         {
           "type": "heading",
