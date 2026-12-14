@@ -1,0 +1,372 @@
+{
+  "lessons": [
+    {
+      "id": "cpsa-01-01",
+      "certificationId": "cpsa-f",
+      "sectionId": "ch1-basics",
+      "title": "Software arxitekturasının tərifləri",
+      "estimatedMinutes": 10,
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "text": "LG 01-01 · R1 (imtahanda mütləq var)"
+        },
+        {
+          "type": "text",
+          "text": "Software arxitekturasının bir dənə 'rəsmi' tərifi yoxdur. Kitablarda və standartlarda onlarla tərif var. İmtahan konkret tərifi əzbər soruşmur, bu təriflərin ortaq nöqtələrini soruşur."
+        },
+        {
+          "type": "heading",
+          "text": "Təriflərin ortaq nöqtələri"
+        },
+        {
+          "type": "term",
+          "term": "Building block",
+          "definition": "Sistemin tikinti hissəsi: modul, paket, sinif, servis, komponent və s. Ümumi termindir."
+        },
+        {
+          "type": "term",
+          "term": "Component",
+          "definition": "Building block-un xüsusi növü. Yəni hər component building block-dur, amma hər building block component deyil."
+        },
+        {
+          "type": "term",
+          "term": "Interface və relationship",
+          "definition": "Building block-lar bir-biri ilə interfeyslər vasitəsilə əlaqə qurur. Arxitektura bu əlaqələri də təsvir edir."
+        },
+        {
+          "type": "term",
+          "term": "Structure",
+          "definition": "Building block-ların və onların əlaqələrinin düzülüşü. Bir sistemin bir neçə strukturu ola bilər (statik, runtime, deployment)."
+        },
+        {
+          "type": "term",
+          "term": "Cross-cutting concern",
+          "definition": "Bir neçə building block-a eyni anda aid olan mövzu: logging, security, persistence, error handling. Azərbaycanca 'kəsişən mövzular' da deyə bilərik."
+        },
+        {
+          "type": "term",
+          "term": "Principles",
+          "definition": "Dizaynı istiqamətləndirən qaydalar, məsələn 'separation of concerns'."
+        },
+        {
+          "type": "term",
+          "term": "Architecture decisions",
+          "definition": "Bütün sistemə və onun bütün həyat dövrünə təsir edən qərarlar. Sonradan dəyişmək çətin və bahalıdır."
+        },
+        {
+          "type": "example",
+          "text": "Nümunə: 'Bütün servislər bir-biri ilə yalnız REST API üzərindən danışır' qərarı bir building block-a yox, bütün sistemə təsir edir. Bu, arxitektura qərarıdır. 'Bu metodda for yerinə foreach yazım' isə arxitektura qərarı deyil."
+        },
+        {
+          "type": "note",
+          "text": "Yadda saxla: arxitektura təkcə 'qutular və oxlar' deyil. Strukturlar + cross-cutting concerns + principles + sistem miqyaslı qərarlar birlikdə arxitekturadır."
+        }
+      ],
+      "quizIds": [
+        "cpsa-01-01-q01",
+        "cpsa-01-01-q02",
+        "cpsa-01-01-q03",
+        "cpsa-01-01-q04",
+        "cpsa-01-01-q05",
+        "cpsa-01-01-q06",
+        "cpsa-01-01-q07",
+        "cpsa-01-01-q08",
+        "cpsa-01-01-q09",
+        "cpsa-01-01-q10"
+      ],
+      "flashcardIds": []
+    },
+    {
+      "id": "cpsa-01-02",
+      "certificationId": "cpsa-f",
+      "sectionId": "ch1-basics",
+      "title": "Arxitekturanın məqsədi və faydası",
+      "estimatedMinutes": 10,
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "text": "LG 01-02 · R1 (imtahanda mütləq var)"
+        },
+        {
+          "type": "text",
+          "text": "Arxitekt arxitekturanın niyə lazım olduğunu əsaslandıra bilməlidir. Kurikulum bu məqsəd və faydaları sayır:"
+        },
+        {
+          "type": "term",
+          "term": "Lifecycle dəstəyi",
+          "definition": "Sistemin dizaynını, implementasiyasını, maintenance-ını (saxlanmasını) və operation-ını (istismarını) dəstəkləmək."
+        },
+        {
+          "type": "term",
+          "term": "Funksional tələblər",
+          "definition": "Funksional tələblərə nail olmaq və ya onların yerinə yetirilə biləcəyini təmin etmək."
+        },
+        {
+          "type": "term",
+          "term": "Keyfiyyət tələbləri",
+          "definition": "Reliability, maintainability, changeability, security, energy efficiency kimi tələblərə nail olmaq."
+        },
+        {
+          "type": "term",
+          "term": "Anlaşılma",
+          "definition": "Bütün aidiyyəti stakeholder-lərin sistemin strukturlarını və konseptlərini başa düşməsini təmin etmək."
+        },
+        {
+          "type": "term",
+          "term": "Mürəkkəbliyi azaltmaq",
+          "definition": "Mürəkkəbliyi sistemli şəkildə azaltmaq (complexity reduction)."
+        },
+        {
+          "type": "term",
+          "term": "Qaydalar",
+          "definition": "İmplementasiya və istismar üçün arxitektura baxımından vacib qaydalar (guidelines) müəyyən etmək."
+        },
+        {
+          "type": "example",
+          "text": "Nümunə: komanda 'bütün xarici çağırışlar retry və timeout ilə edilir' qaydasını arxitekturada yazır. Bu, həm reliability-ni artırır, həm də developerlərə aydın guideline verir."
+        },
+        {
+          "type": "note",
+          "text": "Diqqət: arxitekturanın məqsədi təkcə 'gözəl diaqram' deyil. Ən böyük fayda keyfiyyət tələblərinə nail olmaq və mürəkkəbliyi idarə etməkdir. Arxitektura özü-özlüyündə layihənin vaxtında bitməsinə zəmanət vermir."
+        }
+      ],
+      "quizIds": [
+        "cpsa-01-02-q01",
+        "cpsa-01-02-q02",
+        "cpsa-01-02-q03",
+        "cpsa-01-02-q04",
+        "cpsa-01-02-q05",
+        "cpsa-01-02-q06",
+        "cpsa-01-02-q07",
+        "cpsa-01-02-q08",
+        "cpsa-01-02-q09",
+        "cpsa-01-02-q10"
+      ],
+      "flashcardIds": []
+    },
+    {
+      "id": "cpsa-01-04",
+      "certificationId": "cpsa-f",
+      "sectionId": "ch1-basics",
+      "title": "Arxitektin vəzifələri və məsuliyyəti",
+      "estimatedMinutes": 12,
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "text": "LG 01-04 · R1 (imtahanda mütləq var)"
+        },
+        {
+          "type": "text",
+          "text": "Arxitekt tələblərin ödənməsinə və həllin arxitektura dizaynına cavabdehdir. Proses modelindən asılı olaraq bunu project management və ya başqa rollarla uyğunlaşdırır."
+        },
+        {
+          "type": "heading",
+          "text": "Əsas vəzifələr"
+        },
+        {
+          "type": "term",
+          "term": "Tələbləri aydınlaşdırmaq",
+          "definition": "Requirements və constraints-i aydınlaşdırmaq, sorğulamaq, lazım olsa stakeholder-lərlə dəqiqləşdirmək."
+        },
+        {
+          "type": "term",
+          "term": "Decomposition",
+          "definition": "Sistemi building block-lara bölmək, onların asılılıqlarını və interfeyslərini müəyyən etmək."
+        },
+        {
+          "type": "term",
+          "term": "Cross-cutting concerns",
+          "definition": "Persistence, communication, GUI kimi kəsişən mövzular haqqında qərar vermək."
+        },
+        {
+          "type": "term",
+          "term": "Ünsiyyət və sənədləşmə",
+          "definition": "Arxitekturanı views, patterns, cross-cutting və technical concepts vasitəsilə izah etmək və sənədləşdirmək."
+        },
+        {
+          "type": "term",
+          "term": "İmplementasiyanı müşayiət etmək",
+          "definition": "Feedback-i arxitekturaya daxil etmək, kodun arxitekturaya uyğunluğunu (conformance) yoxlamaq."
+        },
+        {
+          "type": "term",
+          "term": "Qiymətləndirmə",
+          "definition": "Arxitekturanı analiz etmək, xüsusən tələblərin ödənməsinə olan riskləri."
+        },
+        {
+          "type": "term",
+          "term": "Qərarların nəticələri",
+          "definition": "Arxitektura qərarlarının nəticələrini başqa stakeholder-lərə göstərmək və əsaslandırmaq."
+        },
+        {
+          "type": "note",
+          "text": "İterasiya: arxitekt bütün vəzifələrdə iterasiyaya ehtiyacı özü görməli və uyğun feedback imkanları axtarmalıdır. Arxitektura bir dəfə çəkilib unudulan şey deyil."
+        },
+        {
+          "type": "example",
+          "text": "Nümunə: arxitekt code review zamanı görür ki, UI layer birbaşa database-ə müraciət edir, halbuki arxitektura bunu qadağan edir. Bunu aşkar etmək conformance check-dir və arxitektin vəzifəsidir."
+        }
+      ],
+      "quizIds": [
+        "cpsa-01-04-q01",
+        "cpsa-01-04-q02",
+        "cpsa-01-04-q03",
+        "cpsa-01-04-q04",
+        "cpsa-01-04-q05",
+        "cpsa-01-04-q06",
+        "cpsa-01-04-q07",
+        "cpsa-01-04-q08",
+        "cpsa-01-04-q09",
+        "cpsa-01-04-q10"
+      ],
+      "flashcardIds": []
+    },
+    {
+      "id": "cpsa-01-06",
+      "certificationId": "cpsa-f",
+      "sectionId": "ch1-basics",
+      "title": "Arxitekt və digər stakeholder-lər",
+      "estimatedMinutes": 8,
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "text": "LG 01-06 · R1 (imtahanda mütləq var)"
+        },
+        {
+          "type": "text",
+          "text": "Arxitekt öz rolunu izah edə bilməli və töhfəsini kontekstə və müxtəlif stakeholder-lərə uyğunlaşdırmalıdır. Kurikulum bu qrupları sayır:"
+        },
+        {
+          "type": "term",
+          "term": "Product management / product owner",
+          "definition": "Məhsulun istiqamətini və prioritetləri müəyyən edənlər."
+        },
+        {
+          "type": "term",
+          "term": "Project manager",
+          "definition": "Layihənin planı, resursları və risklərinə cavabdeh olanlar."
+        },
+        {
+          "type": "term",
+          "term": "Requirements engineers",
+          "definition": "Business analyst, requirements manager, system analyst, business owner, subject-matter expert."
+        },
+        {
+          "type": "term",
+          "term": "Developers",
+          "definition": "Arxitekturanı kodda reallaşdıranlar."
+        },
+        {
+          "type": "term",
+          "term": "QA və testers",
+          "definition": "Keyfiyyəti yoxlayanlar."
+        },
+        {
+          "type": "term",
+          "term": "IT operators və administrators",
+          "definition": "Əsasən production mühiti və data center üçün."
+        },
+        {
+          "type": "term",
+          "term": "Hardware developers və system architects",
+          "definition": "Əsasən embedded və hardware ilə bağlı sistemlərdə."
+        },
+        {
+          "type": "term",
+          "term": "Enterprise architects və architecture board",
+          "definition": "Şirkət miqyaslı arxitektura qaydalarını qoyanlar."
+        },
+        {
+          "type": "note",
+          "text": "Kurikulum hər qrup üçün konkret hərəkət siyahısı vermir. Əsas fikir: arxitekt kontekstə uyğun davranır və rolunu izah edə bilir."
+        },
+        {
+          "type": "example",
+          "text": "Nümunə: product owner-ə arxitektura qərarını texniki detalla yox, biznes riski və xərc baxımından izah edirsən. Developer-ə isə eyni qərarı konkret interfeys və qaydalarla izah edirsən."
+        }
+      ],
+      "quizIds": [
+        "cpsa-01-06-q01",
+        "cpsa-01-06-q02",
+        "cpsa-01-06-q03",
+        "cpsa-01-06-q04",
+        "cpsa-01-06-q05",
+        "cpsa-01-06-q06",
+        "cpsa-01-06-q07",
+        "cpsa-01-06-q08",
+        "cpsa-01-06-q09",
+        "cpsa-01-06-q10"
+      ],
+      "flashcardIds": []
+    },
+    {
+      "id": "cpsa-01-07",
+      "certificationId": "cpsa-f",
+      "sectionId": "ch1-basics",
+      "title": "Data və data modellərinin əhəmiyyəti",
+      "estimatedMinutes": 10,
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "text": "LG 01-07 · R2 (imtahanda ola bilər)"
+        },
+        {
+          "type": "text",
+          "text": "Data və data modelləri arxitekturaya güclü təsir edə bilər, hansı formada saxlanmasından asılı olmayaraq. Arxitekt arxitekturaya ciddi təsir edən data modellərini tanımalı və onları sistemli şəkildə dizayn etməlidir."
+        },
+        {
+          "type": "heading",
+          "text": "Products və sums"
+        },
+        {
+          "type": "term",
+          "term": "Product (product type)",
+          "definition": "Bir neçə dəyərin EYNİ ANDA birləşməsi ('VƏ'). Məsələn Address = street VƏ city VƏ zip. C#-da class/record, SQL-də cədvəlin sətiri."
+        },
+        {
+          "type": "term",
+          "term": "Sum (sum type)",
+          "definition": "Bir neçə variantdan YALNIZ BİRİ ('VƏ YA'). Məsələn PaymentMethod = Card VƏ YA BankTransfer VƏ YA Cash. Tagged union, variant, sealed hierarchy."
+        },
+        {
+          "type": "example",
+          "text": "Nümunə: Order sinfində həm 'cardNumber', həm 'iban', həm 'cashOnDelivery' sahələri nullable olaraq varsa, bu, sum-ı product kimi modelləmək səhvidir. Daha yaxşısı: PaymentMethod sum type-dır, hər variant öz sahələrini daşıyır."
+        },
+        {
+          "type": "heading",
+          "text": "Data modeli ≠ saxlanma formatı"
+        },
+        {
+          "type": "text",
+          "text": "Data modeli onun database, fayl və ya transmission protocol-dakı təsvirindən ayrılmalıdır (decoupled). Məsələn domain modelin JSON formatı və ya SQL cədvəl strukturu dəyişəndə domain model dəyişməməlidir."
+        },
+        {
+          "type": "heading",
+          "text": "Datanın arxitekturaya təsiri"
+        },
+        {
+          "type": "text",
+          "text": "Arxitekt datanın bu sahələrdəki qərarlara təsirini izah edə bilməlidir: storage, security, scalability, reliability, performance və s."
+        },
+        {
+          "type": "note",
+          "text": "R2: imtahanda ola bilər, amma R1 qədər mütləq deyil. Products və sums fərqini yaxşı öyrən."
+        }
+      ],
+      "quizIds": [
+        "cpsa-01-07-q01",
+        "cpsa-01-07-q02",
+        "cpsa-01-07-q03",
+        "cpsa-01-07-q04",
+        "cpsa-01-07-q05",
+        "cpsa-01-07-q06",
+        "cpsa-01-07-q07",
+        "cpsa-01-07-q08",
+        "cpsa-01-07-q09",
+        "cpsa-01-07-q10"
+      ],
+      "flashcardIds": []
+    }
+  ]
+}

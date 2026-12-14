@@ -1,0 +1,1018 @@
+{
+  "questions": [
+    {
+      "id": "cpsa-01-01-q01",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "easy",
+      "question": "Which statement best reflects what most definitions of software architecture have in common?",
+      "options": [
+        "It describes building blocks, their interfaces and relationships, plus system-wide decisions",
+        "It is the complete source code of a system",
+        "It is the list of all functional requirements",
+        "It is the project schedule and budget"
+      ],
+      "explanation": "Təriflərin ortaq nöqtəsi: building block-lar, onların interfeys və əlaqələri, strukturlar, cross-cutting concerns, prinsiplər və bütün sistemə təsir edən qərarlar. Kod, tələblər siyahısı və cədvəl arxitektura deyil.",
+      "examObjective": "LG 01-01",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-01-q02",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "medium",
+      "question": "How do the terms 'building block' and 'component' relate to each other?",
+      "options": [
+        "They are exact synonyms",
+        "A component is a special kind of building block",
+        "A building block is a special kind of component",
+        "A component is a runtime concept, a building block is only a deployment concept"
+      ],
+      "explanation": "Kurikuluma görə 'building block' ümumi termindir, 'component' isə onun xüsusi formasıdır.",
+      "examObjective": "LG 01-01",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-01-q03",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "medium",
+      "question": "Which of the following is an example of a cross-cutting concern?",
+      "options": [
+        "The class name of a single DTO",
+        "Logging and error handling used by many building blocks",
+        "The colour of one button",
+        "The order of fields in one database table"
+      ],
+      "explanation": "Cross-cutting concern bir neçə building block-a eyni anda aid olur: logging, security, persistence, error handling. Bir sinfin adı və ya bir düymənin rəngi lokal detaldır.",
+      "examObjective": "LG 01-01",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-01-q04",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "medium",
+      "question": "Why are architecture decisions treated as especially important?",
+      "options": [
+        "They are usually made by the customer",
+        "They affect the whole system and its entire lifecycle and are expensive to change later",
+        "They only affect the user interface",
+        "They are always documented in UML"
+      ],
+      "explanation": "Arxitektura qərarları bütün sistemə və həyat dövrünə təsir edir, sonradan dəyişmək çətin və bahalıdır. Buna görə onlar diqqətlə verilməli və əsaslandırılmalıdır.",
+      "examObjective": "LG 01-01",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-01-q05",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "easy",
+      "question": "Which decision is MOST likely an architecture decision?",
+      "options": [
+        "Renaming a local variable",
+        "All services communicate only via asynchronous messaging",
+        "Using a for-loop instead of a while-loop in one method",
+        "Fixing a typo in a log message"
+      ],
+      "explanation": "'Bütün servislər yalnız asinxron mesajlaşma ilə danışır' qərarı bütün sistemə təsir edir. Qalanları lokal kod detallarıdır.",
+      "examObjective": "LG 01-01",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-01-q06",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "medium",
+      "question": "Which elements appear in many definitions of software architecture? (Choose two.)",
+      "options": [
+        "Structures of building blocks and their relationships",
+        "The detailed test cases of every class",
+        "Principles that guide design and evolution",
+        "The salaries of the development team",
+        "The IDE used by developers"
+      ],
+      "explanation": "Strukturlar və dizaynı istiqamətləndirən prinsiplər təriflərin ortaq hissəsidir. Test case-lər, maaşlar və IDE arxitektura təriflərinin hissəsi deyil.",
+      "examObjective": "LG 01-01",
+      "type": "P",
+      "correctIndices": [
+        0,
+        2
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-01-q07",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "medium",
+      "question": "Which of the following are typical cross-cutting concerns? (Choose two.)",
+      "options": [
+        "Security (authentication and authorization)",
+        "The business rule for one specific discount",
+        "Persistence (how data is stored)",
+        "The text of one help page",
+        "The name of one REST endpoint"
+      ],
+      "explanation": "Security və persistence demək olar ki, bütün building block-lara toxunur, buna görə cross-cutting concern sayılır. Bir endirim qaydası və ya bir endpoint adı lokaldır.",
+      "examObjective": "LG 01-01",
+      "type": "P",
+      "correctIndices": [
+        0,
+        2
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-01-q08",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "medium",
+      "question": "Decide for each statement about software architecture whether it is true or false.",
+      "options": [
+        "There is exactly one official, universally accepted definition of software architecture.",
+        "Architecture includes decisions with consequences for the whole system.",
+        "Architecture describes building blocks together with their interfaces and relationships.",
+        "Architecture only concerns the static code structure, never runtime behaviour."
+      ],
+      "explanation": "Tək rəsmi tərif yoxdur, çoxlu tərif var. Arxitektura sistem miqyaslı qərarları və building block-ların əlaqələrini əhatə edir. Yalnız statik struktur deyil, runtime və deployment strukturları da arxitekturanın hissəsidir.",
+      "examObjective": "LG 01-01",
+      "type": "K",
+      "statementAnswers": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-01-q09",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "medium",
+      "question": "Decide for each statement whether it is true or false.",
+      "options": [
+        "Every component is a building block.",
+        "Every building block is a component.",
+        "Cross-cutting concerns can affect many building blocks at once.",
+        "Principles such as separation of concerns belong to architecture."
+      ],
+      "explanation": "Component building block-un xüsusi növüdür, əksi doğru deyil. Cross-cutting concerns çox building block-a təsir edir. Prinsiplər də arxitekturanın hissəsidir.",
+      "examObjective": "LG 01-01",
+      "type": "K",
+      "statementAnswers": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-01-q10",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-01",
+      "difficulty": "medium",
+      "question": "A team says: 'Our architecture is just the folder structure of the repository.' What is the main problem with this view?",
+      "options": [
+        "Folder structures are never relevant",
+        "It ignores relationships, cross-cutting concerns, principles and system-wide decisions",
+        "Architecture must always be described in UML only",
+        "Repositories cannot contain architecture"
+      ],
+      "explanation": "Qovluq strukturu yalnız statik görünüşün bir hissəsidir. Arxitektura əlaqələri, cross-cutting concerns, prinsipləri və sistem miqyaslı qərarları da əhatə edir.",
+      "examObjective": "LG 01-01",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-02-q01",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "easy",
+      "question": "Which of the following is a goal of software architecture according to the curriculum?",
+      "options": [
+        "Guaranteeing that the project finishes on time",
+        "Systematically reducing complexity",
+        "Replacing requirements engineering",
+        "Eliminating the need for testing"
+      ],
+      "explanation": "Kurikulum mürəkkəbliyin sistemli şəkildə azaldılmasını məqsəd kimi sayır. Vaxtında bitməyə zəmanət, tələb mühəndisliyini əvəz etmək və testi aradan qaldırmaq arxitekturanın məqsədi deyil.",
+      "examObjective": "LG 01-02",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-02-q02",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "medium",
+      "question": "Which phases of a system's life should architecture support?",
+      "options": [
+        "Only design",
+        "Only implementation",
+        "Design, implementation, maintenance and operation",
+        "Only operation after go-live"
+      ],
+      "explanation": "Arxitektura sistemin dizaynını, implementasiyasını, maintenance-ını və operation-ını dəstəkləməlidir, yəni bütün həyat dövrünü.",
+      "examObjective": "LG 01-02",
+      "type": "A",
+      "correctIndex": 2
+    },
+    {
+      "id": "cpsa-01-02-q03",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "medium",
+      "question": "Which quality requirements are explicitly named as examples that architecture helps to achieve? (Choose three.)",
+      "options": [
+        "Reliability",
+        "Maintainability",
+        "Lowest possible licence price",
+        "Security",
+        "Number of developers in the team"
+      ],
+      "explanation": "Kurikulum reliability, maintainability, changeability, security və energy efficiency kimi tələbləri nümunə verir. Lisenziya qiyməti və komanda ölçüsü keyfiyyət tələbi deyil.",
+      "examObjective": "LG 01-02",
+      "type": "P",
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-02-q04",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "medium",
+      "question": "Why should all relevant stakeholders understand the system's structures and concepts?",
+      "options": [
+        "So that they can write the code themselves",
+        "So that decisions, communication and further development are based on a shared understanding",
+        "Because the law requires it",
+        "So that no documentation is needed anymore"
+      ],
+      "explanation": "Ortaq anlayış ünsiyyəti və qərarvermə prosesini asanlaşdırır. Bu, sənədləşməni lazımsız etmir və stakeholder-lərin kod yazmasını tələb etmir.",
+      "examObjective": "LG 01-02",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-02-q05",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "medium",
+      "question": "A developer asks: 'Why do we need architecture at all if the features work?' Which answer fits the curriculum best?",
+      "options": [
+        "Architecture is only needed for very large companies",
+        "Working features are not enough; architecture also ensures quality requirements such as changeability and reliability",
+        "Architecture is required to choose the programming language",
+        "Architecture is only needed for documentation audits"
+      ],
+      "explanation": "Funksionallıq işləsə də keyfiyyət tələbləri (changeability, reliability, security) ayrıca dizayn tələb edir. Arxitekturanın əsas faydası budur.",
+      "examObjective": "LG 01-02",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-02-q06",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "medium",
+      "question": "Which item is an example of an architecturally relevant guideline for implementation?",
+      "options": [
+        "'All external calls use a timeout and a retry policy.'",
+        "'Write nice code.'",
+        "'The meeting starts at 10:00.'",
+        "'Use dark mode in your IDE.'"
+      ],
+      "explanation": "Timeout və retry qaydası bütün sistemə aid konkret guideline-dır və keyfiyyətə (reliability) təsir edir. Qalanları ya qeyri-müəyyən, ya da arxitekturaya aid deyil.",
+      "examObjective": "LG 01-02",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-02-q07",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "medium",
+      "question": "Decide for each statement about the goals of software architecture whether it is true or false.",
+      "options": [
+        "Architecture helps to meet functional requirements or ensures that they can be met.",
+        "Architecture guarantees that there will be no bugs.",
+        "Architecture specifies guidelines relevant for implementation and operation.",
+        "Architecture is only useful before the first release."
+      ],
+      "explanation": "Arxitektura funksional tələblərin ödənməsinə kömək edir və guideline verir. Bug-sız sistemə zəmanət vermir və yalnız ilk relizə qədər deyil, bütün həyat dövründə faydalıdır.",
+      "examObjective": "LG 01-02",
+      "type": "K",
+      "statementAnswers": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-02-q08",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "medium",
+      "question": "Which of the following are benefits of software architecture? (Choose two.)",
+      "options": [
+        "A shared understanding of structures among stakeholders",
+        "Automatic generation of all source code",
+        "Systematic reduction of complexity",
+        "No need to talk to customers",
+        "Fixed hardware costs"
+      ],
+      "explanation": "Ortaq anlayış və mürəkkəbliyin azaldılması arxitekturanın faydasıdır. Kodu avtomatik yaratmaq, müştərilərlə danışmamaq və sabit hardware xərci arxitekturanın faydası deyil.",
+      "examObjective": "LG 01-02",
+      "type": "P",
+      "correctIndices": [
+        0,
+        2
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-02-q09",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "medium",
+      "question": "Energy efficiency is mentioned in the curriculum as…",
+      "options": [
+        "an example of a quality requirement architecture can help achieve",
+        "a purely operational topic outside architecture",
+        "a functional requirement",
+        "something only hardware architects care about"
+      ],
+      "explanation": "Kurikulumun 2025 versiyası energy efficiency-ni də arxitekturanın nail olmağa kömək etdiyi keyfiyyət tələbləri sırasında sayır.",
+      "examObjective": "LG 01-02",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-02-q10",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-02",
+      "difficulty": "medium",
+      "question": "Decide for each statement whether it is true or false.",
+      "options": [
+        "Reducing complexity is a goal of architecture.",
+        "Architecture replaces the need to clarify requirements.",
+        "Architecture should support maintenance and operation, not only development.",
+        "Architecture's only purpose is producing diagrams."
+      ],
+      "explanation": "Mürəkkəbliyi azaltmaq və maintenance/operation-ı dəstəkləmək arxitekturanın məqsədlərindəndir. Tələbləri aydınlaşdırmanı əvəz etmir. Diaqram məqsəd deyil, vasitədir.",
+      "examObjective": "LG 01-02",
+      "type": "K",
+      "statementAnswers": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-04-q01",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "easy",
+      "question": "For what are software architects primarily responsible?",
+      "options": [
+        "Meeting the requirements and creating the architecture design of the solution",
+        "Approving the project budget",
+        "Hiring all developers",
+        "Writing all the source code personally"
+      ],
+      "explanation": "Kurikuluma görə arxitekt tələblərin ödənməsinə və həllin arxitektura dizaynına cavabdehdir. Büdcə, işə qəbul və bütün kodu yazmaq onun əsas məsuliyyəti deyil.",
+      "examObjective": "LG 01-04",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-04-q02",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "medium",
+      "question": "Which of the following are tasks of software architects according to the curriculum? (Choose three.)",
+      "options": [
+        "Clarify and scrutinize requirements and constraints",
+        "Decide how to decompose the system into building blocks",
+        "Negotiate employee salaries",
+        "Evaluate the architecture, especially risks to meeting requirements",
+        "Approve vacation requests"
+      ],
+      "explanation": "Tələbləri aydınlaşdırmaq, decomposition və riskləri qiymətləndirmək arxitektin vəzifələridir. Maaş və məzuniyyət məsələləri deyil.",
+      "examObjective": "LG 01-04",
+      "type": "P",
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-04-q03",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "medium",
+      "question": "What does 'conformance' mean in the context of accompanying implementation?",
+      "options": [
+        "The code follows the company's naming conventions only",
+        "The source code is consistent with the architecture",
+        "All tests pass",
+        "The UI looks like the mock-ups"
+      ],
+      "explanation": "Conformance: mənbə kodu arxitekturaya uyğundur. Arxitekt bunu review və yoxlamalarla təmin etməlidir.",
+      "examObjective": "LG 01-04",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-04-q04",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "medium",
+      "question": "An architect notices that the UI layer calls the database directly, although the architecture forbids it. Which task is the architect performing by finding this?",
+      "options": [
+        "Requirements elicitation",
+        "Conformance checking during implementation",
+        "Hardware sizing",
+        "Release planning"
+      ],
+      "explanation": "Kodun arxitekturaya uyğunluğunu yoxlamaq (conformance) implementasiyanı müşayiət etmək vəzifəsinin hissəsidir.",
+      "examObjective": "LG 01-04",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-04-q05",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "medium",
+      "question": "How should architects deal with iterations?",
+      "options": [
+        "Avoid iterations because architecture must be fixed upfront",
+        "Recognize the need for iterations in all tasks themselves and seek appropriate feedback",
+        "Only iterate when management orders it",
+        "Iterate only on the user interface"
+      ],
+      "explanation": "Kurikulum deyir: arxitekt bütün vəzifələrdə iterasiyaya ehtiyacı özü görməli və uyğun feedback imkanları axtarmalıdır.",
+      "examObjective": "LG 01-04",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-04-q06",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "medium",
+      "question": "Which of these are examples of cross-cutting concerns the architect decides on, as listed in the curriculum? (Choose two.)",
+      "options": [
+        "Persistence",
+        "Communication",
+        "Office seating plan",
+        "Developer dress code",
+        "Sprint length"
+      ],
+      "explanation": "Kurikulum persistence, communication və GUI-ni nümunə kimi göstərir. Oturma planı, geyim və sprint uzunluğu arxitektura mövzusu deyil.",
+      "examObjective": "LG 01-04",
+      "type": "P",
+      "correctIndices": [
+        0,
+        1
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-04-q07",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "medium",
+      "question": "Decide for each statement about architects' tasks whether it is true or false.",
+      "options": [
+        "Architects communicate and document the architecture, e.g. with views and patterns.",
+        "Architects stop working on the architecture once implementation starts.",
+        "Architects identify and justify consequences of architecture decisions to other stakeholders.",
+        "Architects must accept every requirement without questioning it."
+      ],
+      "explanation": "Arxitekt sənədləşdirir, qərarların nəticələrini əsaslandırır. İmplementasiya başlayanda işini dayandırmır, əksinə onu müşayiət edir. Tələbləri sorğulamaq və dəqiqləşdirmək onun vəzifəsidir.",
+      "examObjective": "LG 01-04",
+      "type": "K",
+      "statementAnswers": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-04-q08",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "medium",
+      "question": "With which role must architects align their responsibilities, depending on the process model?",
+      "options": [
+        "Project management or other roles",
+        "Only the database administrator",
+        "Only the end users",
+        "Nobody; architects work fully independently"
+      ],
+      "explanation": "Kurikulum deyir ki, arxitekt məsuliyyətini proses modelindən asılı olaraq project management və ya başqa rollarla uyğunlaşdırmalıdır.",
+      "examObjective": "LG 01-04",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-04-q09",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "medium",
+      "question": "Which activity is part of 'analyze and evaluate the architecture'?",
+      "options": [
+        "Assessing risks that could prevent requirements from being met",
+        "Counting lines of code per developer",
+        "Choosing the office location",
+        "Writing marketing texts"
+      ],
+      "explanation": "Arxitekturanı qiymətləndirmək, xüsusən tələblərin ödənməsinə olan riskləri tapmaq deməkdir.",
+      "examObjective": "LG 01-04",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-04-q10",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-04",
+      "difficulty": "medium",
+      "question": "Decide for each statement whether it is true or false.",
+      "options": [
+        "Decomposing the system includes defining dependencies and interfaces of building blocks.",
+        "Integrating stakeholder feedback into the architecture can be necessary during implementation.",
+        "Documentation is optional because the code is the only architecture.",
+        "Architects should look for opportunities for relevant feedback."
+      ],
+      "explanation": "Decomposition asılılıq və interfeysləri də əhatə edir. Feedback-i arxitekturaya daxil etmək lazım ola bilər. Sənədləşmə və ünsiyyət arxitektin vəzifəsidir, 'kod yeganə arxitekturadır' fikri yanlışdır.",
+      "examObjective": "LG 01-04",
+      "type": "K",
+      "statementAnswers": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-06-q01",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "easy",
+      "question": "What does the curriculum expect architects to do regarding other stakeholders?",
+      "options": [
+        "Explain their role and adapt their contribution to the context and stakeholders",
+        "Avoid contact with non-technical stakeholders",
+        "Delegate all communication to the project manager",
+        "Communicate only via written documents"
+      ],
+      "explanation": "Arxitekt rolunu izah edə bilməli və töhfəsini kontekstə və stakeholder-lərə uyğunlaşdırmalıdır.",
+      "examObjective": "LG 01-06",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-06-q02",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "medium",
+      "question": "Which groups are explicitly listed as stakeholders architects work with? (Choose three.)",
+      "options": [
+        "Developers",
+        "Quality assurance and testers",
+        "Competitors' sales teams",
+        "IT operators and administrators",
+        "Social media followers"
+      ],
+      "explanation": "Developers, QA/testers və IT operators siyahıdadır. Rəqiblərin satış komandası və sosial media izləyiciləri stakeholder siyahısında yoxdur.",
+      "examObjective": "LG 01-06",
+      "type": "P",
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-06-q03",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "medium",
+      "question": "Which roles does the curriculum group under 'requirements engineers'?",
+      "options": [
+        "Business analysts, requirements managers, system analysts, business owners, subject-matter experts",
+        "Only testers",
+        "Only database administrators",
+        "Only external auditors"
+      ],
+      "explanation": "Kurikulum requirements engineers altında business/requirements analyst, requirements manager, system analyst, business owner və subject-matter expert-i sayır.",
+      "examObjective": "LG 01-06",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-06-q04",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "medium",
+      "question": "Hardware developers and system architects are mentioned mainly in the context of…",
+      "options": [
+        "web shops",
+        "embedded and hardware-related systems",
+        "marketing campaigns",
+        "mobile games only"
+      ],
+      "explanation": "Kurikuluma görə hardware developers və system architects əsasən embedded və hardware ilə bağlı sistemlərdə vacibdir.",
+      "examObjective": "LG 01-06",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-06-q05",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "medium",
+      "question": "IT operators and administrators are especially relevant stakeholders for…",
+      "options": [
+        "production environments and data centers",
+        "UI colour schemes",
+        "writing user stories",
+        "legal contracts"
+      ],
+      "explanation": "IT operators və administrators əsasən production mühiti və data center-lər üçün vacibdir.",
+      "examObjective": "LG 01-06",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-06-q06",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "medium",
+      "question": "An architect explains the same decision to a product owner in terms of business risk and cost, and to developers in terms of interfaces and rules. This illustrates…",
+      "options": [
+        "inconsistent communication that should be avoided",
+        "adapting the contribution to different stakeholders",
+        "that the decision is not yet final",
+        "that the product owner is not a stakeholder"
+      ],
+      "explanation": "Bu, töhfəni stakeholder-ə uyğunlaşdırmaqdır. Qərar eynidir, yalnız izah dili dəyişir.",
+      "examObjective": "LG 01-06",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-06-q07",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "medium",
+      "question": "Decide for each statement whether it is true or false.",
+      "options": [
+        "Enterprise architects and architecture board members can be stakeholders of a software architect.",
+        "Product owners are not relevant for software architects.",
+        "The curriculum prescribes a fixed list of actions for each stakeholder group.",
+        "Architects must be able to explain their own role."
+      ],
+      "explanation": "Enterprise architects və architecture board stakeholder ola bilər, product owner da vacibdir. Kurikulum hər qrup üçün sabit hərəkət siyahısı vermir. Arxitekt öz rolunu izah edə bilməlidir.",
+      "examObjective": "LG 01-06",
+      "type": "K",
+      "statementAnswers": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-06-q08",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "medium",
+      "question": "Which of the following are listed as stakeholder groups in LG 01-06? (Choose two.)",
+      "options": [
+        "Project managers",
+        "Product management and product owners",
+        "The company's catering service",
+        "Hardware store employees",
+        "Office cleaners"
+      ],
+      "explanation": "Project managers və product management/product owners siyahıdadır. Qalanları layihə ilə bağlı stakeholder deyil.",
+      "examObjective": "LG 01-06",
+      "type": "P",
+      "correctIndices": [
+        0,
+        1
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-06-q09",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "medium",
+      "question": "Why must architects adapt their contribution to the context?",
+      "options": [
+        "Because different projects, organisations and stakeholders need different information and involvement",
+        "Because the curriculum forbids standard processes",
+        "Because architects should change decisions for every stakeholder",
+        "Because only the loudest stakeholder matters"
+      ],
+      "explanation": "Kontekst (layihə, təşkilat, stakeholder) fərqli olduqca lazım olan məlumat və iştirak da fərqli olur. Qərarı hər kəsə görə dəyişmək yox, izahı uyğunlaşdırmaq lazımdır.",
+      "examObjective": "LG 01-06",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-06-q10",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-06",
+      "difficulty": "medium",
+      "question": "Decide for each statement whether it is true or false.",
+      "options": [
+        "Testers and QA are stakeholders of the architecture.",
+        "Subject-matter experts can be part of the requirements side.",
+        "Architects only talk to developers.",
+        "Operations staff can have concerns that influence the architecture."
+      ],
+      "explanation": "QA, subject-matter expert-lər və operations heyəti arxitekturaya təsir edən stakeholder-lərdir. Arxitekt yalnız developer-lərlə danışmır.",
+      "examObjective": "LG 01-06",
+      "type": "K",
+      "statementAnswers": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-07-q01",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "In data modelling, what is a 'product'?",
+      "options": [
+        "A combination of several values that all exist together (AND)",
+        "A choice of exactly one of several alternatives (OR)",
+        "A database index",
+        "A message queue"
+      ],
+      "explanation": "Product bir neçə dəyərin eyni anda birləşməsidir ('VƏ'), məsələn record və ya class sahələri.",
+      "examObjective": "LG 01-07",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-07-q02",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "In data modelling, what is a 'sum'?",
+      "options": [
+        "The total of all numeric fields",
+        "A value that is exactly one of several alternatives (OR)",
+        "A table join",
+        "A backup strategy"
+      ],
+      "explanation": "Sum type bir neçə variantdan yalnız birini saxlayır ('VƏ YA'), məsələn tagged union və ya sealed class hierarchy.",
+      "examObjective": "LG 01-07",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-07-q03",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "A payment can be made either by card, by bank transfer or in cash. Which modelling construct fits best?",
+      "options": [
+        "A product with all three sets of fields as nullable",
+        "A sum with one variant per payment method",
+        "Three unrelated database tables without any link",
+        "A single string field containing free text"
+      ],
+      "explanation": "Ödəniş üsulu üç variantdan biridir, yəni sum type. Bütün sahələri nullable product kimi yığmaq yanlış vəziyyətlərə (həm kart, həm IBAN) imkan verir.",
+      "examObjective": "LG 01-07",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-07-q04",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "According to the curriculum, data models should be…",
+      "options": [
+        "identical to the database table layout",
+        "decoupled from their representation in databases, files and transmission protocols",
+        "defined only by the database administrator",
+        "designed after the system is in production"
+      ],
+      "explanation": "Kurikulum deyir: data modelləri database, fayl və transmission protocol-dakı təsvirlərindən ayrılmalıdır.",
+      "examObjective": "LG 01-07",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-07-q05",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "Which quality-related areas does the curriculum name where data influences architecture decisions? (Choose three.)",
+      "options": [
+        "Storage",
+        "Security",
+        "Font selection",
+        "Scalability",
+        "Team holidays"
+      ],
+      "explanation": "Kurikulum storage, security, scalability, reliability və performance-ı sayır. Şrift seçimi və məzuniyyətlər aid deyil.",
+      "examObjective": "LG 01-07",
+      "type": "P",
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-07-q06",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "Why does the curriculum say that data models matter 'regardless of how they are physically stored'?",
+      "options": [
+        "Because the logical structure of data shapes building blocks and interfaces even before storage is chosen",
+        "Because physical storage never matters",
+        "Because all data must be stored in files",
+        "Because data models are only used for reporting"
+      ],
+      "explanation": "Data modelinin məntiqi strukturu building block-lara, interfeyslərə və qərarlara saxlama texnologiyası seçilməmişdən əvvəl təsir edir.",
+      "examObjective": "LG 01-07",
+      "type": "A",
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-07-q07",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "Decide for each statement about products and sums whether it is true or false.",
+      "options": [
+        "An address consisting of street, city and zip code is a product.",
+        "A shape that is either a circle or a rectangle is a sum.",
+        "A sum value can hold all of its variants at the same time.",
+        "Modelling alternatives as many nullable fields can allow invalid states."
+      ],
+      "explanation": "Address product-dır, 'circle VƏ YA rectangle' sum-dır. Sum eyni anda yalnız bir variant saxlayır. Alternativləri nullable sahələrlə modelləmək yanlış vəziyyətlərə yol açır.",
+      "examObjective": "LG 01-07",
+      "type": "K",
+      "statementAnswers": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-07-q08",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "A team changes its REST payload from XML to JSON. If the data model is properly decoupled, what should happen to the domain model?",
+      "options": [
+        "It must be redesigned completely",
+        "It stays the same; only the transmission representation changes",
+        "All database tables must be dropped",
+        "All services must be merged"
+      ],
+      "explanation": "Data modeli transmission formatından ayrıdırsa, XML-dən JSON-a keçid yalnız təsvir qatını dəyişir, domain model eyni qalır.",
+      "examObjective": "LG 01-07",
+      "type": "A",
+      "correctIndex": 1
+    },
+    {
+      "id": "cpsa-01-07-q09",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "Decide for each statement whether it is true or false.",
+      "options": [
+        "Architects should identify data models with significant architectural impact.",
+        "Data models never affect performance.",
+        "Data can influence security decisions, e.g. for personal data.",
+        "LG 01-07 has relevance R2 and may appear in the exam."
+      ],
+      "explanation": "Arxitekt arxitekturaya ciddi təsir edən data modellərini tanımalıdır. Data performance və security-yə təsir edir. LG 01-07 R2-dir, imtahanda ola bilər.",
+      "examObjective": "LG 01-07",
+      "type": "K",
+      "statementAnswers": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cpsa-01-07-q10",
+      "certificationId": "cpsa-f",
+      "topic": "ch1-basics",
+      "learningGoal": "LG 01-07",
+      "difficulty": "medium",
+      "question": "Which statements about data models are in line with the curriculum? (Choose two.)",
+      "options": [
+        "Data models with significant architectural impact should be designed systematically",
+        "Data models are irrelevant for software architects",
+        "Data models should be separated from storage and transmission formats",
+        "The JSON schema is always the data model",
+        "Data models are only a database topic"
+      ],
+      "explanation": "Vacib data modelləri sistemli dizayn edilməli və saxlama/ötürmə formatından ayrılmalıdır. Qalan variantlar kurikuluma ziddir.",
+      "examObjective": "LG 01-07",
+      "type": "P",
+      "correctIndices": [
+        0,
+        2
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

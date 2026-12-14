@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../models/cert_catalog.dart';
 import '../models/progress.dart';
 import 'progress_repository.dart';
 
@@ -16,12 +17,18 @@ class FirestoreProgressRepository implements ProgressRepository {
   DocumentReference<Map<String, dynamic>> _doc(String uid) =>
       _db.collection('users').doc(uid);
 
+  /// AZ-900 uses the original `progress` field; other certifications get
+  /// their own field (e.g. `progress_cpsa_f`) on the same user document.
+  String _field(String certificationId) =>
+      'progress${progressSuffix(certificationId)}';
+
   @override
-  Future<UserProgress> load(String uid) async {
+  Future<UserProgress> load(String uid,
+      {String certificationId = defaultCertificationId}) async {
     final snap = await _doc(uid).get();
     final data = snap.data();
     if (data == null) return const UserProgress();
-    final progress = data['progress'];
+    final progress = data[_field(certificationId)];
     if (progress is Map<String, dynamic>) {
       return UserProgress.fromJson(progress);
     }
@@ -29,9 +36,10 @@ class FirestoreProgressRepository implements ProgressRepository {
   }
 
   @override
-  Future<void> save(String uid, UserProgress progress) async {
+  Future<void> save(String uid, UserProgress progress,
+      {String certificationId = defaultCertificationId}) async {
     await _doc(uid).set({
-      'progress': progress.toJson(),
+      _field(certificationId): progress.toJson(),
       'updatedAt': FieldValue.serverTimestamp(),
     }, SetOptions(merge: true));
   }

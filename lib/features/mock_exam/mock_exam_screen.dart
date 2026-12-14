@@ -8,6 +8,8 @@ import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../core/models/mock_exam_result.dart';
 import '../../core/models/question.dart';
+import '../../core/services/practice_engine.dart';
+import '../../core/widgets/question_card.dart';
 
 /// Mock Exam simulator (PRD §12): timer, flag, review, scored result with
 /// per-topic breakdown saved to progress.
@@ -19,8 +21,11 @@ class MockExamScreen extends ConsumerStatefulWidget {
 }
 
 class _MockExamScreenState extends ConsumerState<MockExamScreen> {
-  List<Question> _questions = const [];
-  final Map<int, int> _answers = {};
+  static const _engine = PracticeEngine();
+
+  List<PresentedQuestion> _questions = const [];
+  final Map<int, QuestionAnswer> _answers = {};
+  double _passThreshold = 0.7;
   final Set<int> _flags = {};
   int _index = 0;
   int _remaining = 0;
@@ -37,10 +42,20 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
   void _start() {
     final repo = ref.read(contentLoadProvider).value;
     if (repo == null) return;
-    final qs = List.of(repo.allQuestions)..shuffle();
+    final cert = repo.certification;
+    final config = cert.exam;
+    final picked = _engine.mockSelection(
+      pool: repo.allQuestions,
+      sectionOf: (q) {
+        final lessonId = repo.lessonIdOfQuestion(q.id);
+        return lessonId == null ? null : cert.sectionOfLesson(lessonId)?.id;
+      },
+      count: config.questionCount,
+    );
     setState(() {
-      _questions = qs;
-      _remaining = qs.length * 60; // 1 min per question
+      _questions = _engine.present(picked);
+      _remaining = _engine.examSeconds(config, picked.length);
+      _passThreshold = config.passThreshold;
       _startedAt = DateTime.now();
     });
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
@@ -68,20 +83,23 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
   void _submit() {
     _timer?.cancel();
     var correct = 0;
-    final topicTotal = <String, int>{};
-    final topicCorrect = <String, int>{};
+    var earned = 0.0;
+    var max = 0.0;
+    final topicTotal = <String, double>{};
+    final topicEarned = <String, double>{};
     for (var i = 0; i < _questions.length; i++) {
-      final q = _questions[i];
-      topicTotal[q.topic] = (topicTotal[q.topic] ?? 0) + 1;
-      final ans = _answers[i];
-      if (ans != null && q.isCorrect(ans)) {
-        correct++;
-        topicCorrect[q.topic] = (topicCorrect[q.topic] ?? 0) + 1;
-      }
+      final q = _questions[i].question;
+      final ans = _answers[i] ?? const QuestionAnswer();
+      final s = q.score(ans);
+      max += q.points;
+      earned += s * q.points;
+      topicTotal[q.topic] = (topicTotal[q.topic] ?? 0) + q.points;
+      topicEarned[q.topic] = (topicEarned[q.topic] ?? 0) + s * q.points;
+      if (q.isFullyCorrect(ans)) correct++;
     }
     final breakdown = {
       for (final t in topicTotal.keys)
-        t: (topicCorrect[t] ?? 0) / topicTotal[t]!,
+        t: (topicEarned[t] ?? 0) / topicTotal[t]!,
     };
     final result = MockExamResult(
       examId: 'mock-${_startedAt?.millisecondsSinceEpoch ?? 0}',
@@ -90,13 +108,17 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
       startedAt: _startedAt?.toIso8601String() ?? '',
       finishedAt: DateTime.now().toIso8601String(),
       topicBreakdown: breakdown,
+      earnedPoints: earned,
+      maxPoints: max,
+      passThreshold: _passThreshold,
     );
     ref.read(progressControllerProvider.notifier).recordMockExam(result);
     setState(() => _result = result);
   }
 
   Future<void> _confirmSubmit() async {
-    final unanswered = _questions.length - _answers.length;
+    final unanswered = _questions.length -
+        _answers.values.where((a) => !a.isEmpty).length;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -123,8 +145,8 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
     if (_questions.isEmpty) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final q = _questions[_index];
-    final selected = _answers[_index];
+    final pq = _questions[_index];
+    final q = pq.question;
     return Scaffold(
       appBar: AppBar(
         title: Text('Mock Exam  ${_index + 1}/${_questions.length}'),
@@ -153,14 +175,10 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(
-                child: Text(q.question,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleLarge
-                        ?.copyWith(fontWeight: FontWeight.w600)),
-              ),
+              Text(q.learningGoal,
+                  style: Theme.of(context).textTheme.labelSmall),
               IconButton(
                 icon: Icon(_flags.contains(_index)
                     ? Icons.flag
@@ -172,31 +190,12 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          for (var i = 0; i < q.options.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: () => setState(() => _answers[_index] = i),
-                child: Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: selected == i
-                        ? AppColors.seed.withValues(alpha: 0.12)
-                        : Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: selected == i
-                          ? AppColors.seed
-                          : Theme.of(context).colorScheme.outlineVariant,
-                      width: 1.5,
-                    ),
-                  ),
-                  child: Text(q.options[i]),
-                ),
-              ),
-            ),
+          QuestionCard(
+            question: q,
+            order: pq.order,
+            answer: _answers[_index] ?? const QuestionAnswer(),
+            onChanged: (a) => setState(() => _answers[_index] = a),
+          ),
         ],
       ),
       bottomNavigationBar: Padding(
@@ -247,7 +246,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                 selected: _index == i,
                 avatar: _flags.contains(i)
                     ? const Icon(Icons.flag, size: 14, color: AppColors.accent)
-                    : _answers.containsKey(i)
+                    : !(_answers[i]?.isEmpty ?? true)
                         ? const Icon(Icons.check,
                             size: 14, color: AppColors.success)
                         : null,
@@ -271,7 +270,7 @@ class _ResultView extends StatelessWidget {
   Widget build(BuildContext context) {
     final pct = (result.accuracy * 100).round();
     final weak = result.topicBreakdown.entries
-        .where((e) => e.value < 0.7)
+        .where((e) => e.value < result.passThreshold)
         .map((e) => e.key)
         .toList();
     return Scaffold(
@@ -329,7 +328,7 @@ class _ResultView extends StatelessWidget {
                     child: LinearProgressIndicator(
                       value: e.value,
                       minHeight: 7,
-                      color: e.value >= 0.7
+                      color: e.value >= result.passThreshold
                           ? AppColors.success
                           : AppColors.danger,
                     ),

@@ -161,13 +161,18 @@ class QuizResult {
   final bool isCorrect;
   final String answeredAt; // ISO-8601
 
+  /// Fraction of points earned (0.0 - 1.0). Partial credit is possible for
+  /// multi-select (P) and true/false (K) questions.
+  final double score;
+
   const QuizResult({
     required this.quizId,
     required this.topic,
     required this.selectedIndex,
     required this.isCorrect,
     required this.answeredAt,
-  });
+    double? score,
+  }) : score = score ?? (isCorrect ? 1.0 : 0.0);
 
   Map<String, dynamic> toJson() => {
         'quizId': quizId,
@@ -175,6 +180,7 @@ class QuizResult {
         'selectedIndex': selectedIndex,
         'isCorrect': isCorrect,
         'answeredAt': answeredAt,
+        'score': score,
       };
 
   factory QuizResult.fromJson(Map<String, dynamic> json) => QuizResult(
@@ -183,5 +189,6 @@ class QuizResult {
         selectedIndex: (json['selectedIndex'] as num?)?.toInt() ?? -1,
         isCorrect: json['isCorrect'] as bool? ?? false,
         answeredAt: json['answeredAt'] as String? ?? '',
+        score: (json['score'] as num?)?.toDouble(),
       );
 }

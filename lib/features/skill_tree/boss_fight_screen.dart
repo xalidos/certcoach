@@ -31,7 +31,7 @@ class _BossFightScreenState extends ConsumerState<BossFightScreen> {
     if (_loaded) return;
     final repo = ref.read(contentLoadProvider).value;
     if (repo != null) {
-      _questions = repo.allQuestions
+      _questions = repo.singleChoiceQuestions
           .where((q) => q.topic == widget.sectionId)
           .toList()
         ..shuffle();

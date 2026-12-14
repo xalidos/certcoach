@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/providers.dart';
 import 'app/router.dart';
@@ -15,7 +16,15 @@ Future<void> main() async {
       options: DefaultFirebaseOptions.currentPlatform,
     );
   }
-  runApp(const ProviderScope(child: CertCoachApp()));
+  final prefs = await SharedPreferences.getInstance();
+  final certId = prefs.getString(SelectedCertificationController.prefsKey);
+  runApp(ProviderScope(
+    overrides: [
+      if (certId != null)
+        initialCertificationIdProvider.overrideWithValue(certId),
+    ],
+    child: const CertCoachApp(),
+  ));
 }
 
 // App-level messenger so reward toasts show on any route, including the

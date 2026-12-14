@@ -34,7 +34,7 @@ class FeedEngine {
     }
 
     final challengePool = <FeedCard>[
-      ...repo.allQuestions.map(QuizFeedCard.new),
+      ...repo.singleChoiceQuestions.map(QuizFeedCard.new),
       ...repo.allScenarios.map(ScenarioFeedCard.new),
     ]..shuffle(rnd);
 

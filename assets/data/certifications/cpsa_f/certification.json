@@ -1,0 +1,27 @@
+{
+  "certificationId": "cpsa-f",
+  "title": "iSAQB Certified Professional for Software Architecture – Foundation Level",
+  "code": "CPSA-F",
+  "version": "2025.1",
+  "description": "iSAQB CPSA-F kurikulumu 2025.1 əsasında dərslər və testlər. Hər mövzunu oxu, 'Keçdim' bas, sonra yalnız keçdiyin mövzulardan test et.",
+  "gamification": false,
+  "exam": {
+    "questionCount": 40,
+    "durationMinutes": 75,
+    "passThreshold": 0.6
+  },
+  "sections": [
+    {
+      "id": "ch1-basics",
+      "title": "1. Basic Concepts",
+      "order": 1,
+      "lessons": [
+        "cpsa-01-01",
+        "cpsa-01-02",
+        "cpsa-01-04",
+        "cpsa-01-06",
+        "cpsa-01-07"
+      ]
+    }
+  ]
+}
