@@ -21,6 +21,9 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
+          # Same SDK line the project was created with (Dart ^3.10.4).
+          # Newer Flutter releases require Gradle 9.3+, which this project doesn't use yet.
+          flutter-version: 3.38.10
           channel: stable
           cache: true
 
